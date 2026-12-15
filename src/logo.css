@@ -1,8 +1,13 @@
-/* Logo: O v příjmení je oko a hraje. Třídy přidává web.js: l-mrk, l-pohled, l-skok, l-kolo, l-slunce, l-vlna, l-pali (laser).
+/* Logo: O v příjmení je v klidu obyčejné písmeno a hraje. Třídy přidává web.js: l-oko (překulí se a kouká), l-houpe, l-mrk, l-skok, l-kolo, l-slunce, l-vlna, l-pali (laser).
    Začínají na l-, aby se nepotkaly s třídami postav (kolo, mrk…) v postavy.css. */
 .logo{--skok:-.43em;--ut:.8em;--uhel:165deg;font-size:calc(clamp(27px,3vw,46px)*var(--meritko));line-height:1;display:block;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .logo .slovo{position:relative;display:inline-block;height:1.15em;fill:currentColor;vertical-align:middle}.logo .slovo div{position:absolute;inset:0}.logo svg{position:absolute;display:block;overflow:visible}.logo .slovo+.slovo{margin-left:.04em}
-.paprsek{transform:scale(0)}.zuby{opacity:0}.belmo,.odlesk{fill:var(--papir)}.zornice{fill:var(--inkoust);transition:fill .18s,transform .4s cubic-bezier(.3,0,.2,1)}
+.paprsek{transform:scale(0)}.zuby{opacity:0}.belmo{fill:var(--papir)}.tecka{fill:var(--inkoust);transition:fill .18s}
+/* oko: O se překulí na bok (--bok), jeho otvor se rozevře (--rozevri) a objeví se zornička; zpátky v opačném pořadí */
+.tocna{transform:rotate(0deg);transition:transform .7s cubic-bezier(.45,0,.15,1) .16s}.belmo{--s:1;transform:rotate(var(--naklon)) scaleX(var(--s)) rotate(calc(-1*var(--naklon)));transition:transform .3s cubic-bezier(.4,0,.2,1) .06s}.tecka{transform:scale(0);transition:transform .16s ease-in,fill .18s}
+.logo.l-oko .tocna{transform:rotate(var(--bok));transition-delay:0s}.logo.l-oko .belmo{--s:var(--rozevri);transition-delay:.42s}.logo.l-oko .tecka{transform:none;transition:transform .34s cubic-bezier(.2,.8,.3,1.25) .6s,fill .18s}
+.logo.l-hotovo .belmo{transition:transform .2s cubic-bezier(.3,0,.2,1) 0s}.logo.l-hotovo .tecka{transition:transform .14s ease-out .04s,fill .18s}.logo.l-mrk .tecka{transform:scale(0);transition:transform .07s ease-in}.logo.l-mrk .belmo{--s:.05;transition:transform .1s ease-in 0s}
+.logo.l-houpe .tocna{animation:houpej 1.5s cubic-bezier(.37,0,.63,1) 2}@keyframes houpej{0%,100%{transform:rotate(var(--bok));animation-timing-function:cubic-bezier(.33,0,.67,1)}25%{transform:translateX(-.035em) rotate(calc(var(--bok) - 17deg));animation-timing-function:cubic-bezier(.37,0,.63,1)}75%{transform:translateX(.035em) rotate(calc(var(--bok) + 17deg));animation-timing-function:cubic-bezier(.33,0,.67,1)}}
 @keyframes skok{0%{transform:none;animation-timing-function:cubic-bezier(.3,0,.5,1)}16%{transform:scale(1.14,.82);animation-timing-function:cubic-bezier(.1,.6,.35,1)}46%{transform:translateY(var(--skok)) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.85,.4)}72%{transform:scale(1.1,.88);animation-timing-function:cubic-bezier(.2,.6,.4,1)}86%{transform:translateY(-.034em);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:none}}
 /* kolo: O se změní v ozubené kolo, kutálí se doprava a zpátky a písmena před ním utíkají (--ut = jak daleko, --uhel = o kolik se přitom otočí) */
 @keyframes zuby{0%{transform:scale(.7);opacity:0}7%,93%{transform:none;opacity:1}100%{transform:scale(.7);opacity:0}}
@@ -19,9 +24,7 @@
 .logo.l-kolo .za{--kam:calc(var(--ut) + (var(--i) - 6)*.035em);animation:utek 3.2s both,cupity 3.1s calc((14 - var(--i))*16ms) ease-in-out both}
 .logo.l-slunce .paprsek{animation:paprsek 2.2s ease-in-out both}
 .logo.l-vlna .p{animation:vlna .7s calc(var(--i)*45ms) ease-in-out both}
-.oko{transition:transform .2s cubic-bezier(.3,0,.2,1)}.logo.l-mrk .oko{transform:scaleY(.05);transition-duration:.09s}
-.logo.l-pohled .zornice{animation:pohled 2.6s cubic-bezier(.5,0,.2,1) both}@keyframes pohled{0%,100%{transform:none}14%,38%{transform:translate(var(--vlevo))}54%,82%{transform:translate(var(--vpravo))}}
-.logo.l-pali .zornice{fill:#e0182d}
+.logo.l-pali .tecka{fill:#e0182d}
 @media (max-width:560px){.logo{--skok:-.11em;--ut:.3em;--uhel:62deg;font-size:calc(23px*var(--meritko));white-space:normal}.logo .slovo{display:block;height:1.15em;margin:0!important}.logo .slovo+.slovo{margin-top:-.2em!important}}
 @media (max-width:350px){.logo{font-size:calc(19px*var(--meritko))}}
 /* laser z oka do myši */
