@@ -2,6 +2,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import http from 'node:http';
 import sharp from 'sharp';
 import { PISMA, pismo, pismoCss, pismoSoubory, esc, odst } from './src/pismo.mjs';
+import { sdileni } from './src/sdileni.mjs';
 import { vrstvy } from './src/vrstvy.mjs';
 
 const VEN = 'dist', SIRKY = [480, 1000, 1800], OBR = /\.(jpe?g|png|webp|avif|tiff?)$/i;
@@ -64,7 +65,7 @@ const citelna = h => kontrast(h, '#ded6d3') >= 3 ? '#ded6d3' : kontrast(h, '#1b1
 async function postav() {
   const t0 = Date.now(), web = cti('web.json'), adresa = (process.env.ADRESA || web.adresa || '').replace(/\/$/, '');
   fs.rmSync(VEN, { recursive: true, force: true }); fs.mkdirSync(VEN, { recursive: true }); fs.mkdirSync('.cache', { recursive: true });
-  const P = await nactiProjekty(), uvod = P.filter(p => p.uvod), KLIC = web.pismo ?? 'fraunces', { titulek, logo, znak } = pismo(KLIC), LOGO = logo(web.jmeno);
+  const P = await nactiProjekty(), uvod = P.filter(p => p.uvod), KLIC = web.pismo ?? 'fraunces', F = pismo(KLIC), { titulek, logo, znak } = F, LOGO = logo(web.jmeno);
   for (const k in postavy) delete postavy[k];
   for (const f of pismoSoubory(KLIC)) { fs.mkdirSync(`${VEN}/f`, { recursive: true }); fs.copyFileSync(`src/fonts/${f}`, `${VEN}/f/${f}`); }
   const css = pismoCss(KLIC) + '\n' + ['zaklad', 'logo', 'postavy'].map(f => fs.readFileSync(`src/${f}.css`, 'utf8')).join('\n'), js = fs.readFileSync('src/web.js', 'utf8');
@@ -74,13 +75,20 @@ async function postav() {
   // postavy z obálek zvlášť, stránka si je stahuje postupně
   for (const n of new Set(P.flatMap(p => p.obr.map(o => o.postava)).filter(Boolean))) pis(`p/${n}.html`, nactiPostavu(n));
   if (fs.existsSync('verejne')) fs.cpSync('verejne', VEN, { recursive: true });
+  // náhledy pro sdílení odkazu
+  const sd = sdileni(F, VEN), HLAVNI = await sd.hlavni(web, (web.sdileni ?? [web.omne.postava]).map(n => { const o = P.flatMap(p => [...p.obr.map(o => ({ postava: o.postava, barva: o.barva2 })), p]).find(x => x.postava === n); if (!o) throw new Error(`web.json: postavu "${n}" v "sdileni" nemá žádný projekt ani obálka.`); return o; }));
+  const NAHLED = {};
+  for (const j of ['cs', 'en']) for (const p of P) {
+    NAHLED[`${j}p:${p.slug}`] = await sd.karta(p.slug, v(p.nazev, j), p, web.jmeno);
+    if (p.stranky) await davka(p.obr, async o => { NAHLED[`${j}p:${p.slug}/${o.slug}`] = await sd.karta(o.slug, v(o.popis, j), { ...o, barva: o.barva2 }, web.jmeno); });
+  }
   let stran = 0;
 
   for (const j of ['cs', 'en']) {
     const t = T[j], druhy = j === 'cs' ? 'en' : 'cs';
     const cesty = { cs: { domu: '', projekty: 'projekty/', omne: 'o-mne/' }, en: { domu: 'en/', projekty: 'en/projects/', omne: 'en/about/' } };
     const kam = (c, jj = j) => c.startsWith('p:') ? cesty[jj].projekty + c.slice(2) + '/' : cesty[jj][c];
-    const strana = (c, { titul, popis, telo, barva = web.papir, trida = '', obr }) => {
+    const strana = (c, { titul, popis, telo, barva = web.papir, trida = '' }) => {
       const tady = kam(c), K = '../'.repeat(tady.split('/').length - 1) || './', rel = x => K + x;
       const html = telo(rel), abs = x => adresa + '/' + x;
       pis(tady + 'index.html', `<!doctype html>
@@ -92,7 +100,7 @@ async function postav() {
 <meta name="description" content="${esc(popis || v(web.popis, j))}">
 <meta name="theme-color" content="${barva}">
 <meta property="og:title" content="${esc(titul || web.jmeno)}"><meta property="og:description" content="${esc(popis || v(web.popis, j))}"><meta property="og:type" content="website">
-${adresa ? `<link rel="canonical" href="${abs(tady)}"><link rel="alternate" hreflang="cs" href="${abs(kam(c, 'cs'))}"><link rel="alternate" hreflang="en" href="${abs(kam(c, 'en'))}"><meta property="og:url" content="${abs(tady)}">${obr ? `<meta property="og:image" content="${abs(`o/${obr.id}-${obr.sirky.at(-1)}.webp`)}">` : ''}` : ''}
+${adresa ? `<link rel="canonical" href="${abs(tady)}"><link rel="alternate" hreflang="cs" href="${abs(kam(c, 'cs'))}"><link rel="alternate" hreflang="en" href="${abs(kam(c, 'en'))}"><meta property="og:url" content="${abs(tady)}"><meta property="og:image" content="${abs(NAHLED[j + c] ?? HLAVNI)}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" href="${rel('ikona.svg')}" type="image/svg+xml">
 <link rel="preload" href="${rel(`f/${KLIC}-latin.woff2`)}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel(`s-${ver}.css`)}">
@@ -115,7 +123,7 @@ ${adresa ? `<link rel="canonical" href="${abs(tady)}"><link rel="alternate" href
     // barevné pole s postavou z obálky
     const pole = (rel, p, o, nad = '') => { const n = v(o.popis, j), im = img(rel, o, '(min-width:900px) 25vw, 50vw', n); return `<a class="obalka${n.length > 24 ? ' dlouhy' : ''}${o.kraj.split(' ').filter(Boolean).map(k => ' k-' + k).join('')}" style="--barva:${o.barva2};--pismo:${o.pismo}" href="${rel(kam(`p:${p.slug}/${o.slug}`))}">${nad ? `<span class="maly">${nad}</span>` : ''}<h2>${titulek(n)}</h2>${o.postava ? `<div class="postava postava-${o.postava}" data-p="${rel(`p/${o.postava}.html?${ver}`)}" aria-hidden="true"></div><noscript>${im}</noscript>` : im}</a>`; };
 
-    strana('domu', { trida: 'uvod', obr: uvod[0]?.obr[0], telo: rel => `<h1 class="cist">${esc(web.jmeno)}</h1>
+    strana('domu', { trida: 'uvod', telo: rel => `<h1 class="cist">${esc(web.jmeno)}</h1>
 <div class="harmonika">${uvod.map((p, i) => `<article class="pruh${i ? '' : ' otevreny'}" style="${barvy(p)}">
 <div class="stitek" aria-hidden="true">${titulek(v(p.nazev, j))}</div>
 <div class="vnitrek"><h2>${titulek(v(p.nazev, j))}</h2><p class="role">${radek(p)}</p>
@@ -124,14 +132,14 @@ ${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(r
 <a class="cil" href="${rel(kam('p:' + p.slug))}"><span>${t.zobrazit}</span><span class="cist">: ${esc(v(p.nazev, j))}</span></a>
 </article>`).join('')}</div>` });
 
-    strana('projekty', { titul: t.projekty, obr: uvod[0]?.obr[0], telo: rel => `<h1 class="nadpis">${titulek(t.projekty)}</h1>
+    strana('projekty', { titul: t.projekty, telo: rel => `<h1 class="nadpis">${titulek(t.projekty)}</h1>
 <ul class="dlazdice">${P.map(p => `<li style="${barvy(p)}"><a href="${rel(kam('p:' + p.slug))}">${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(rel, p.obr[0], '(min-width:900px) 33vw, 100vw')}</div>` : ''}<h2>${titulek(v(p.nazev, j))}</h2><p>${radek(p)}</p></a></li>`).join('')}</ul>` });
 
     const lupa = n => `<dialog class="lupa" aria-label="${esc(n)}"><img alt=""><p></p><button class="zavrit" aria-label="${t.zavrit}">×</button><button class="pred" aria-label="${t.predchozi}">←</button><button class="po" aria-label="${t.nasledujici}">→</button></dialog>`;
     for (const p of P.filter(p => p.stranky)) p.obr.forEach((o, i) => {   // stránky jednotlivých obálek
       const n = v(o.popis, j), L = p.obr.length, edice = v(p.nazev, j);
       const udaje = [[t.role, esc(t.ilustrace)], [t.edice, `<a href="${'REL'}">${esc(edice)}</a>`], [t.klient, esc(v(p.klient, j))]].filter(x => x[1]);
-      strana(`p:${p.slug}/${o.slug}`, { titul: n, popis: `${n}: ${t.ilustrace.toLowerCase()}, ${edice}${p.klient ? ', ' + v(p.klient, j) : ''}.`, barva: o.barva2, trida: 'projekt', obr: o, telo: rel => `<div class="hero obal${o.kraj.split(' ').filter(Boolean).map(k => ' k-' + k).join('')}" style="--barva:${o.barva2};--pismo:${o.pismo}"><h1>${titulek(n)}</h1>${o.postava ? postava(o.postava) : `<div class="postava foto">${img(rel, o, '50vw', n, '')}</div>`}</div>
+      strana(`p:${p.slug}/${o.slug}`, { titul: n, popis: `${n}: ${t.ilustrace.toLowerCase()}, ${edice}${p.klient ? ', ' + v(p.klient, j) : ''}.`, barva: o.barva2, trida: 'projekt', telo: rel => `<div class="hero obal${o.kraj.split(' ').filter(Boolean).map(k => ' k-' + k).join('')}" style="--barva:${o.barva2};--pismo:${o.pismo}"><h1>${titulek(n)}</h1>${o.postava ? postava(o.postava) : `<div class="postava foto">${img(rel, o, '50vw', n, '')}</div>`}</div>
 <div class="uvodnik"><a class="snimek original" href="${rel(`o/${o.id}-${o.sirky.at(-1)}.webp`)}" data-popis="${esc(n)}">${img(rel, o, '(min-width:820px) 52vw, 95vw', `${t.puvodni}: ${n}`)}</a>
 <dl>${udaje.map(([a, b]) => `<div><dt>${a}</dt><dd>${b.replace('REL', rel(kam('p:' + p.slug)))}</dd></div>`).join('')}</dl></div>
 ${L > 2 ? `<nav class="sousede">${pole(rel, p, p.obr[(i + L - 1) % L], t.predchozi)}${pole(rel, p, p.obr[(i + 1) % L], t.nasledujici)}</nav>` : ''}${lupa(n)}` });
@@ -140,7 +148,7 @@ ${L > 2 ? `<nav class="sousede">${pole(rel, p, p.obr[(i + L - 1) % L], t.predcho
     P.forEach((p, i) => {
       const dalsi = P[(i + 1) % P.length], nazev = v(p.nazev, j); let n = 0;
       const udaje = [[t.role, v(p.role, j)], [t.klient, v(p.klient, j)], [t.s, v(p.spoluprace, j)], [t.misto, v(p.misto, j)], [t.rok, v(p.rok, j)]].filter(x => x[1]);
-      strana('p:' + p.slug, { titul: nazev, popis: [].concat(v(p.text, j))[0], barva: p.barva, trida: 'projekt', obr: p.obr[0], telo: rel => `<div class="hero" style="${barvy(p)}"><h1>${titulek(nazev)}</h1>${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(rel, p.obr[0], '60vw', '', '')}</div>` : ''}</div>
+      strana('p:' + p.slug, { titul: nazev, popis: [].concat(v(p.text, j))[0], barva: p.barva, trida: 'projekt', telo: rel => `<div class="hero" style="${barvy(p)}"><h1>${titulek(nazev)}</h1>${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(rel, p.obr[0], '60vw', '', '')}</div>` : ''}</div>
 <div class="uvodnik"><div class="text">${[].concat(v(p.text, j)).filter(Boolean).map(x => `<p>${odst(x)}</p>`).join('')}${(p.odkazy ?? []).map(o => `<p><a href="${esc(o.url)}" rel="noopener">${esc(v(o.text, j))}</a></p>`).join('')}</div>
 <dl>${udaje.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
 ${p.stranky ? `<div class="pole">${p.obr.map(o => pole(rel, p, o)).join('')}</div>` : p.galerie.map(g => `<section class="cast">${v(g.nazev, j) ? `<div class="casthlava"><h2>${titulek(v(g.nazev, j))}</h2>${v(g.text, j) ? `<p>${odst(v(g.text, j))}</p>` : ''}</div>` : ''}<div class="galerie ${p.mrizka === 'obalky' ? 'obalky' : ''}">${g.obr.map(o => { n++; const pop = v(o.popis, j), alt = pop || `${nazev}${v(g.nazev, j) ? ', ' + v(g.nazev, j) : ''}, ${t.obrazek} ${n}`; return `<a class="snimek" style="--p:${(o.w / o.h).toFixed(3)}" href="${rel(`o/${o.id}-${o.sirky.at(-1)}.webp`)}" data-popis="${esc(pop)}">${img(rel, o, p.mrizka === 'obalky' ? '(min-width:900px) 20vw, 45vw' : '(min-width:900px) 45vw, 95vw', alt)}</a>`; }).join('')}</div></section>`).join('')}

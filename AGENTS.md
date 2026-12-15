@@ -46,6 +46,8 @@ Mluv s Natalií česky a jednoduše. Po každé změně spusť `npm run build` a
 
 **Text O mně, e-mail, Instagram, výstavy:** `web.json`. Prázdný `email` se nezobrazí.
 
+**Náhled při sdílení odkazu** se kreslí sám (`src/sdileni.mjs`): projekt a obálka mají svůj název a postavu, ostatní stránky jméno a postavy ze seznamu `sdileni` ve `web.json`.
+
 **Každý text piš česky i anglicky.** Když angličtina chybí, ukáže se čeština.
 
 ## Styl

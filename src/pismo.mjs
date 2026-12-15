@@ -51,5 +51,13 @@ export function pismo(k) {
       + `<g class="paprsky">${kolem(10, (u, r) => `<g transform="rotate(${u} ${cx} ${cy})"><path ${stred} d="M${cx - 20} ${cy - r - 45}l6 -120h28l6 120Z"/></g>`)}</g>`
       + `<ellipse class="vicko" cx="${cx}" cy="${cy}" rx="${Math.round(R * .86)}" ry="${Math.round(V * .9)}"/><g class="oko" ${stred}><ellipse class="belmo" cx="${cx}" cy="${cy}" rx="${Math.round(R * .8)}" ry="${Math.round(V * .56)}"/><g class="zornice"><circle cx="${cx}" cy="${cy}" r="${Math.round(Math.min(R, V) * .4)}"/></g></g></g>`;
   }
-  return { titulek, logo, znak: z => { const g = font.charToGlyph(z), b = g.getBoundingBox(); return { d: g.getPath(0, 0, 1000).toPathData(1), b: [b.x1 * S, -b.y2 * S, b.x2 * S, -b.y1 * S] }; } };
+  // text jako křivky (pro obrázky ke sdílení); oko = O v posledním slově se dívá
+  function krivky(text, oko) {
+    let x = 0; const p = sazba(text), o = oko ? text.lastIndexOf(' ') + 1 : -1, poz = p.map(a => { x += a.k; const t = x; x += a.w; return t; });
+    return { w: x, svg: (papir, barva) => p.map((a, i) => {
+      const b = a.g.getBoundingBox(), cx = (b.x1 + b.x2) / 2 * S, cy = -(b.y1 + b.y2) / 2 * S, R = (b.x2 - b.x1) / 2 * S, V = (b.y2 - b.y1) / 2 * S;
+      return `<g transform="translate(${poz[i].toFixed(1)} 0)"><path d="${a.g.getPath(0, 0, 1000).toPathData(1)}"/>${i === o ? `<ellipse cx="${cx}" cy="${cy}" rx="${R * .86}" ry="${V * .9}" fill="${barva}"/><ellipse cx="${cx}" cy="${cy}" rx="${R * .8}" ry="${V * .56}" fill="${papir}"/><circle cx="${cx + R * .2}" cy="${cy + V * .12}" r="${Math.min(R, V) * .4}" fill="#e0182d"/>` : ''}</g>`;
+    }).join('') };
+  }
+  return { titulek, logo, krivky, znak: z => { const g = font.charToGlyph(z), b = g.getBoundingBox(); return { d: g.getPath(0, 0, 1000).toPathData(1), b: [b.x1 * S, -b.y2 * S, b.x2 * S, -b.y1 * S] }; } };
 }
