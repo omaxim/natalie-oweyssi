@@ -22,13 +22,13 @@
     let hraje = false, mys = null, n = 0, pohyb = 0, rana = -1e9, nudi = true, dole = false, posledni = null, otocky = [], ox = 0, smer = 0;
     const trik = async (c, ms) => { if (hraje || klid.matches) return; hraje = true; logo.classList.add(c); await ceka(ms); logo.classList.remove(c); hraje = false; };
     // oko: překulit, rozhlédnout se za myší (nebo zleva doprava), případně se pohoupat nebo vystřelit, mrknout a zpátky.
-    // cil = pevný bod místo myši, ran = kolik výstřelů. Smyčka běží jen po tu dobu a rozměry měří jednou.
+    // cil = pevný bod místo myši, ran = kolik výstřelů. Smyčka běží jen po tu dobu.
     const styl = n => parseFloat(getComputedStyle(logo.querySelector('.herec')).getPropertyValue(n)), mrk = async () => { logo.classList.add('l-mrk'); await ceka(120); logo.classList.remove('l-mrk'); await ceka(180); };
     const oko = async ({ cil = null, ran = 0, houpat = false } = {}) => {
       const r = O?.getBoundingClientRect(); if (hraje || klid.matches || document.hidden || !r || r.bottom < 0) return;
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2, y0 = Math.max(0, scrollY); let m = cil ?? mys;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2; let m = cil ?? mys;
       if (ran && (!m || Math.hypot(m.x - cx, m.y - cy) < 90)) return; hraje = true;
-      const em = parseFloat(getComputedStyle(logo).fontSize), bok = styl('--bok') * Math.PI / 180, plna = Math.hypot(innerWidth, innerHeight), C = Math.cos(bok), N = Math.sin(bok);
+      const em = parseFloat(getComputedStyle(logo).fontSize), bok = styl('--bok') * Math.PI / 180, plna = Math.hypot(innerWidth, innerHeight), T = logo.querySelector('.tecka svg');   // paprsek začíná vždy ve skutečné poloze tečky
       // krajní polohy zorničky ve 24 směrech (spočítané v src/pismo.mjs), aby se nikdy nedotkla okraje; souřadnice jsou v ležícím O
       const dosah = getComputedStyle(logo.querySelector('.herec')).getPropertyValue('--dosah').split(',').map(p => p.trim().split(' ').map(Number)), D = dosah.length;
       const kam = (dx, dy) => { const q = ((Math.atan2(dy, dx) - bok) / (2 * Math.PI) % 1 + 1) % 1 * D, i = Math.floor(q) % D, f = q - Math.floor(q), a = dosah[i], b = dosah[(i + 1) % D]; return [0, 1].map(n => (a[n] + (b[n] - a[n]) * f) * em / 1000); };
@@ -38,16 +38,16 @@
         let tx, ty; if (m) { const s = Math.min(1, Math.hypot(m.x - cx, m.y - cy) / 90); [tx, ty] = kam(m.x - cx, m.y - cy).map(v => v * s); } else { const w = Math.sin((t - t0) / 480); [tx, ty] = kam(w, 0).map(v => v * Math.abs(w)); }
         px += (tx - px) * k; py += (ty - py) * k; z.style.transform = `translate(${px.toFixed(2)}px,${py.toFixed(2)}px)`;
         if (laser && m) {
-          const q = Math.max(0, t - start) / 420, a = Math.min(1, q / .3), o = Math.min(1, Math.max(0, (q - .55) / .45)), x = cx + px * C - py * N, y = cy + px * N + py * C, L = Math.hypot(m.x - x, m.y - y), u = Math.atan2(m.y - y, m.x - x), [i, b] = laser.children, v = Math.min(1, Math.max(0, (q - .28) / 1.1));
+          const q = Math.max(0, t - start) / 420, a = Math.min(1, q / .3), o = Math.min(1, Math.max(0, (q - .55) / .45)), e = T.getBoundingClientRect(), sx = scrollX, sy = scrollY, x = e.left + e.width / 2 + sx, y = e.top + e.height / 2 + sy, X = m.x + sx, Y = m.y + sy, L = Math.hypot(X - x, Y - y), u = Math.atan2(Y - y, X - x), [i, b] = laser.children, v = Math.min(1, Math.max(0, (q - .28) / 1.1));
           i.style.transform = `translate(${x + Math.cos(u) * L * o}px,${y + Math.sin(u) * L * o}px) rotate(${u}rad) scaleX(${Math.max(0, L * (a - o)) / plna})`;
-          b.style.transform = `translate(${m.x}px,${m.y}px) rotate(${v * 90}deg) scale(${Math.sin(v * Math.PI) * 1.1})`;
+          b.style.transform = `translate(${X}px,${Y}px) rotate(${v * 90}deg) scale(${Math.sin(v * Math.PI) * 1.1})`;
         }
         requestAnimationFrame(krok);
       };
       logo.classList.add('l-oko'); requestAnimationFrame(krok); await ceka(960); logo.classList.add('l-hotovo');
       if (ran) {
         logo.classList.add('l-pali'); await ceka(220);
-        if (Math.abs(Math.max(0, scrollY) - y0) < 4) {
+        if (T.getBoundingClientRect().top > 0) {
           const l = document.createElement('div'); l.className = 'laser'; l.style.setProperty('--plna', plna + 'px'); l.innerHTML = '<i></i><b></b>'; l.setAttribute('aria-hidden', 'true'); document.body.append(l);
           for (let j = 0; j < ran; j++) { start = performance.now(); laser = l; await ceka(j < ran - 1 ? 480 : 600); }
           laser = null; l.remove(); rana = performance.now();

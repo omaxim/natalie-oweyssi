@@ -28,7 +28,8 @@
 @media (max-width:560px){.logo{--skok:-.11em;--ut:.3em;--uhel:62deg;font-size:calc(23px*var(--meritko));white-space:normal}.logo .slovo{display:block;height:1.15em;margin:0!important}.logo .slovo+.slovo{margin-top:-.2em!important}}
 @media (max-width:350px){.logo{font-size:calc(19px*var(--meritko))}}
 /* laser z oka do myši */
-.laser{contain:layout style;position:fixed;left:0;top:0;z-index:50;pointer-events:none}
+/* je připevněný ke stránce, ne k obrazovce, aby se při posouvání hýbal s okem */
+.laser{contain:layout style;position:absolute;left:0;top:0;z-index:50;pointer-events:none}
 .laser i,.laser b{will-change:transform}
 .laser i{position:absolute;left:0;top:-3px;height:6px;width:var(--plna);background:#e0182d;transform-origin:0 50%;transform:scaleX(0)}
 .laser b{position:absolute;left:-30px;top:-30px;width:60px;height:60px;background:#e0182d;clip-path:polygon(50% 0,58% 32%,85% 15%,68% 42%,100% 50%,68% 58%,85% 85%,58% 68%,50% 100%,42% 68%,15% 85%,32% 58%,0 50%,32% 42%,15% 15%,42% 32%);transform:scale(0)}
