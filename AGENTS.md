@@ -54,6 +54,7 @@ Mluv s Natalií česky a jednoduše. Po každé změně spusť `npm run build` a
 
 - Ploché siluety ve 2–3 barvách přímo na jednobarevném pozadí. Žádné stíny, přechody, zaoblené karty ani rámeček ve tvaru D (ten patří jen k obalům CD).
 - Písmo celého webu se mění jedním slovem ve `web.json`: `"pismo": "fraunces"`. Další možnosti: `gabarito`, `bricolage`, `dela`, `bigshoulders`. Srovnání: `npm run dev` a http://localhost:4321/pisma/. Titulek v HTML vždy přes `titulek(...)`, ten se stará o efekt otáčení písmen.
+- Palety: `src/palety.json`, zvolená se píše do `web.json`: `"paleta": "bez-ruzove"`. Mění jen barvy projektů, papír, písmo a patičku, ne obálky knih. Návštěvník si je může přepnout v liště úplně nahoře, `paleta` je ta výchozí. Nový projekt funguje ve všech paletách sám, dokud mu v nich nenastavíš jinou barvu.
 - Barvy z jejích obálek: `#252350 #017960 #31629c #b96d9b #005b60 #c58c81 #c184a5 #fed96e #988892 #899e99 #f08a24 #a05a29 #377a2f #b3182d`, světlá `#ded6d3`.
 
 ## Postavy a pohyb
@@ -61,7 +62,10 @@ Mluv s Natalií česky a jednoduše. Po každé změně spusť `npm run build` a
 - `postavy/*.svg`: každá obálka Dobrodruha má svou (podle názvu knihy). Další: vzducholod, chobotnice, vlastovky, lodky, vlk, balon, zralok, ovce, panter, sopka, lampiony, povalec, grebovka, zatlanka, plzenska.
 - Nová postava: SVG s `viewBox`, vše uvnitř `<g class="vse">`, pohyblivé části jako samostatné `<g class="…" style="transform-origin:Xpx Ypx">`. Bez pevné `width`/`height`, skriptů a rastrů, ideálně do 80 kB. Hotové pohyby stačí použít jako třídu: `kyv`, `mav`, `kolo`, `kridlo`, `trepot`, `kour`, `plamen`, `celist`, `ucho`, `mrk`; celek: `vse dych`, `vse houp`, `vse plav`, `vse cval`. Nový pohyb dopiš do `src/postavy.css`.
 - Animuj jen `transform` a `opacity`, plynule (`ease-in-out infinite alternate`, kola `linear`), nepoužívej `steps()`. Posuny piš v procentech, ne v px. `src/vrstvy.mjs` dělá z každé `<g class>` vlastní vrstvu, kterou hýbe grafická karta; umí jen `<g>` a `<path>`. `src/web.js` zastaví vše, co není vidět. Respektuj `prefers-reduced-motion`.
-- Logo: `logo()` v `src/pismo.mjs`, pohyby v `src/logo.css`, pořadí v `src/web.js`.
+- Logo: `logo()` v `src/pismo.mjs`, pohyby v `src/logo.css`, pořadí v `src/web.js`. O je pořád oko (vzpřímený ovál, nenaklánět), lehce sleduje myš a mrká. Třídy loga začínají na `l-`, aby se nepotkaly s třídami postav.
+- Laser z oka spouští: návrat úplně nahoru (vždy), ťuknutí do prázdna, třesení myší, 6 s nehybná myš.
+- Harmonika: pruhy leží přes sebe a jen se posouvají (`transform`). Neanimuj šířku, výšku ani `flex`.
+- Patička: `src/leith-mark.js` je kopie značky Leith Research, neupravuj ji.
 
 ## Pozor
 

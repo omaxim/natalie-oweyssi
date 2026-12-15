@@ -4,11 +4,12 @@ import sharp from 'sharp';
 import { PISMA, pismo, pismoCss, pismoSoubory, esc, odst } from './src/pismo.mjs';
 import { sdileni } from './src/sdileni.mjs';
 import { vrstvy } from './src/vrstvy.mjs';
+import { paletaCss, zPalety } from './src/palety.mjs';
 
-const VEN = 'dist', SIRKY = [480, 1000, 1800], OBR = /\.(jpe?g|png|webp|avif|tiff?)$/i;
+const VEN = process.env.VEN || 'dist', SIRKY = [480, 1000, 1800], OBR = /\.(jpe?g|png|webp|avif|tiff?)$/i;
 const T = {
-  cs: { projekty: 'Projekty', omne: 'O mně', menu: 'Hlavní menu', vse: 'Všechny projekty', zobrazit: 'Prohlédnout', dalsi: 'Další projekt', s: 'Spolupráce', zavrit: 'Zavřít', predchozi: 'Předchozí', nasledujici: 'Další', jinak: 'English', kod: 'EN', domu: 'Domů', kontakt: 'Kontakt', preskocit: 'Přeskočit na obsah', nenalezeno: 'Tady nic není', zpet: 'Zpátky na začátek', obrazek: 'obrázek', rok: 'Rok', misto: 'Místo', role: 'Role', klient: 'Pro', zvetsit: 'Zvětšit', ilustrace: 'Ilustrace a obálka', edice: 'Edice', puvodni: 'Původní obálka' },
-  en: { projekty: 'Projects', omne: 'About', menu: 'Main menu', vse: 'All projects', zobrazit: 'View project', dalsi: 'Next project', s: 'With', zavrit: 'Close', predchozi: 'Previous', nasledujici: 'Next', jinak: 'Česky', kod: 'CZ', domu: 'Home', kontakt: 'Contact', preskocit: 'Skip to content', nenalezeno: 'Nothing here', zpet: 'Back to the start', obrazek: 'image', rok: 'Year', misto: 'Place', role: 'Role', klient: 'For', zvetsit: 'Enlarge', ilustrace: 'Illustration and cover', edice: 'Series', puvodni: 'Original cover' },
+  cs: { projekty: 'Projekty', omne: 'O mně', menu: 'Hlavní menu', vse: 'Všechny projekty', zobrazit: 'Prohlédnout', dalsi: 'Další projekt', s: 'Spolupráce', zavrit: 'Zavřít', predchozi: 'Předchozí', nasledujici: 'Další', jinak: 'English', kod: 'EN', domu: 'Domů', kontakt: 'Kontakt', preskocit: 'Přeskočit na obsah', nenalezeno: 'Tady nic není', zpet: 'Zpátky na začátek', obrazek: 'obrázek', rok: 'Rok', misto: 'Místo', role: 'Role', klient: 'Pro', zvetsit: 'Zvětšit', ilustrace: 'Ilustrace a obálka', edice: 'Edice', puvodni: 'Původní obálka', web: 'Web:', palety: 'Barvy webu' },
+  en: { projekty: 'Projects', omne: 'About', menu: 'Main menu', vse: 'All projects', zobrazit: 'View project', dalsi: 'Next project', s: 'With', zavrit: 'Close', predchozi: 'Previous', nasledujici: 'Next', jinak: 'Česky', kod: 'CZ', domu: 'Home', kontakt: 'Contact', preskocit: 'Skip to content', nenalezeno: 'Nothing here', zpet: 'Back to the start', obrazek: 'image', rok: 'Year', misto: 'Place', role: 'Role', klient: 'For', zvetsit: 'Enlarge', ilustrace: 'Illustration and cover', edice: 'Series', puvodni: 'Original cover', web: 'Website:', palety: 'Site colours' },
 };
 const cti = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { throw new Error(`Chyba v souboru ${f}: ${e.message}`); } };
 const v = (x, j) => x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? (x[j] ?? x.cs ?? x.en ?? '') : x;   // text v daném jazyce
@@ -65,11 +66,14 @@ const citelna = h => kontrast(h, '#ded6d3') >= 3 ? '#ded6d3' : kontrast(h, '#1b1
 async function postav() {
   const t0 = Date.now(), web = cti('web.json'), adresa = (process.env.ADRESA || web.adresa || '').replace(/\/$/, '');
   fs.rmSync(VEN, { recursive: true, force: true }); fs.mkdirSync(VEN, { recursive: true }); fs.mkdirSync('.cache', { recursive: true });
-  const P = await nactiProjekty(), uvod = P.filter(p => p.uvod), KLIC = web.pismo ?? 'fraunces', F = pismo(KLIC), { titulek, logo, znak } = F, LOGO = logo(web.jmeno);
+  const P = await nactiProjekty(), uvod = P.filter(p => p.uvod), KLIC = web.pismo ?? 'fraunces', PALETY = cti('src/palety.json'), PALETA = web.paleta ?? 'puvodni', F = pismo(KLIC), { titulek, logo, znak } = F, LOGO = logo(web.jmeno);
+  if (!PALETY[PALETA]) throw new Error(`web.json: paletu "${PALETA}" neznám. Na výběr je: ${Object.keys(PALETY).join(', ')}.`);
   for (const k in postavy) delete postavy[k];
   for (const f of pismoSoubory(KLIC)) { fs.mkdirSync(`${VEN}/f`, { recursive: true }); fs.copyFileSync(`src/fonts/${f}`, `${VEN}/f/${f}`); }
-  const css = pismoCss(KLIC) + '\n' + ['zaklad', 'logo', 'postavy'].map(f => fs.readFileSync(`src/${f}.css`, 'utf8')).join('\n'), js = fs.readFileSync('src/web.js', 'utf8');
+  const palety = paletaCss(PALETY, P, web);
+  const css = pismoCss(KLIC) + '\n' + palety.css + '\n' + ['zaklad', 'logo', 'postavy'].map(f => fs.readFileSync(`src/${f}.css`, 'utf8')).join('\n'), js = fs.readFileSync('src/web.js', 'utf8') + '\n' + fs.readFileSync('src/leith-mark.js', 'utf8');
   const ver = crypto.createHash('sha1').update(css + js).digest('hex').slice(0, 8); pis(`s-${ver}.css`, css); pis(`s-${ver}.js`, js);
+  for (const p of P) Object.assign(p, zPalety(PALETY[PALETA], p)); Object.assign(web, { papir: PALETY[PALETA].papir ?? web.papir, barva: PALETY[PALETA].inkoust ?? web.barva });   // zvolená paleta i pro náhledy
   const O = znak('O'), [ox, oy, oX, oY] = O.b, om = 50 / Math.max(oX - ox, oY - oy);
   pis('ikona.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${web.barva}"/><path fill="${web.papir}" transform="translate(${(32 - (ox + oX) / 2 * om).toFixed(2)} ${(32 - (oy + oY) / 2 * om).toFixed(2)}) scale(${om.toFixed(4)})" d="${O.d}"/></svg>`);
   // postavy z obálek zvlášť, stránka si je stahuje postupně
@@ -92,7 +96,7 @@ async function postav() {
       const tady = kam(c), K = '../'.repeat(tady.split('/').length - 1) || './', rel = x => K + x;
       const html = telo(rel), abs = x => adresa + '/' + x;
       pis(tady + 'index.html', `<!doctype html>
-<html lang="${j}">
+<html lang="${j}" data-paleta="${PALETA}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -105,26 +109,29 @@ ${adresa ? `<link rel="canonical" href="${abs(tady)}"><link rel="alternate" href
 <link rel="preload" href="${rel(`f/${KLIC}-latin.woff2`)}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel(`s-${ver}.css`)}">
 <script src="${rel(`s-${ver}.js`)}" defer></script>
+<script>try{const p=sessionStorage.paleta;if(p)document.documentElement.dataset.paleta=p}catch{}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":".snimek"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="${trida}">
 <a class="preskocit" href="#obsah">${t.preskocit}</a>
+<div class="palety" role="group" aria-label="${t.palety}">${Object.entries(palety.vzorky).map(([k, q]) => `<button type="button" data-k="${k}" aria-pressed="${k === PALETA}" title="${esc(v(q.nazev, j))}"><i aria-hidden="true">${q.barvy.map(x => `<b style="background:${x}"></b>`).join('')}</i><span>${esc(v(q.nazev, j))}</span></button>`).join('')}</div>
 <header class="hlavicka">
 <a class="logo" href="${rel(kam('domu'))}" aria-label="${esc(web.jmeno)}">${LOGO}</a>
 <nav aria-label="${t.menu}"><a href="${rel(kam('projekty'))}"${c === 'projekty' ? ' aria-current="page"' : ''}>${t.projekty}</a><a href="${rel(kam('omne'))}"${c === 'omne' ? ' aria-current="page"' : ''}>${t.omne}</a><a class="jazyk" href="${rel(kam(c, druhy))}" hreflang="${druhy}" lang="${druhy}" aria-label="${t.jinak}">${t.kod}</a></nav>
 </header>
 <main id="obsah">${html}</main>
-<footer class="paticka"><div class="more">${postava('lodky')}</div><div class="pata"><p>${esc(web.jmeno)}</p><p>${web.email ? `<a href="mailto:${esc(web.email)}">${esc(web.email)}</a>` : ''}${web.instagram ? `<a href="${esc(web.instagram)}" rel="me noopener">Instagram</a>` : ''}</p></div></footer>
+<footer class="paticka"><div class="more">${postava('lodky')}</div><div class="pata"><p>${esc(web.jmeno)}</p><p>${web.email ? `<a href="mailto:${esc(web.email)}">${esc(web.email)}</a>` : ''}${web.instagram ? `<a href="${esc(web.instagram)}" rel="me noopener">Instagram</a>` : ''}</p><a class="leith" href="https://www.leithresearch.org/" rel="noopener">${t.web} <span data-leith-mark>Leith Research</span></a></div></footer>
 </body></html>`); stran++;
     };
     const img = (rel, o, sizes, alt = '', extra = 'loading="lazy"') => `<img src="${rel(`o/${o.id}-${o.sirky[Math.min(1, o.sirky.length - 1)]}.webp`)}" srcset="${o.sirky.map(s => `${rel(`o/${o.id}-${s}.webp`)} ${s}w`).join(', ')}" sizes="${sizes}" width="${o.w}" height="${o.h}" alt="${esc(alt)}" style="background:${o.barva}" decoding="async" ${extra}>`;
-    const barvy = p => `--barva:${p.barva};--pismo:${p.pismo}`;
+    const barvy = p => `style="--barva:${p.barva};--pismo:${p.pismo}" data-projekt="${p.slug}"`;
     const radek = p => [v(p.role, j), v(p.rok, j)].filter(Boolean).map(esc).join(', ');
 
     // barevné pole s postavou z obálky
     const pole = (rel, p, o, nad = '') => { const n = v(o.popis, j), im = img(rel, o, '(min-width:900px) 25vw, 50vw', n); return `<a class="obalka${n.length > 24 ? ' dlouhy' : ''}${o.kraj.split(' ').filter(Boolean).map(k => ' k-' + k).join('')}" style="--barva:${o.barva2};--pismo:${o.pismo}" href="${rel(kam(`p:${p.slug}/${o.slug}`))}">${nad ? `<span class="maly">${nad}</span>` : ''}<h2>${titulek(n)}</h2>${o.postava ? `<div class="postava postava-${o.postava}" data-p="${rel(`p/${o.postava}.html?${ver}`)}" aria-hidden="true"></div><noscript>${im}</noscript>` : im}</a>`; };
 
     strana('domu', { trida: 'uvod', telo: rel => `<h1 class="cist">${esc(web.jmeno)}</h1>
-<div class="harmonika">${uvod.map((p, i) => `<article class="pruh${i ? '' : ' otevreny'}" style="${barvy(p)}">
+<div class="harmonika" style="--n:${uvod.length}">${uvod.map((p, i) => `<article class="pruh${i ? '' : ' otevreny'}" ${barvy(p).replace('style="', `style="--k:${i};`)}>
 <div class="stitek" aria-hidden="true">${titulek(v(p.nazev, j))}</div>
 <div class="vnitrek"><h2>${titulek(v(p.nazev, j))}</h2><p class="role">${radek(p)}</p>
 ${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(rel, p.obr[0], '60vw')}</div>` : ''}
@@ -133,7 +140,7 @@ ${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(r
 </article>`).join('')}</div>` });
 
     strana('projekty', { titul: t.projekty, telo: rel => `<h1 class="nadpis">${titulek(t.projekty)}</h1>
-<ul class="dlazdice">${P.map(p => `<li style="${barvy(p)}"><a href="${rel(kam('p:' + p.slug))}">${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(rel, p.obr[0], '(min-width:900px) 33vw, 100vw')}</div>` : ''}<h2>${titulek(v(p.nazev, j))}</h2><p>${radek(p)}</p></a></li>`).join('')}</ul>` });
+<ul class="dlazdice">${P.map(p => `<li ${barvy(p)}><a href="${rel(kam('p:' + p.slug))}">${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(rel, p.obr[0], '(min-width:900px) 33vw, 100vw')}</div>` : ''}<h2>${titulek(v(p.nazev, j))}</h2><p>${radek(p)}</p></a></li>`).join('')}</ul>` });
 
     const lupa = n => `<dialog class="lupa" aria-label="${esc(n)}"><img alt=""><p></p><button class="zavrit" aria-label="${t.zavrit}">×</button><button class="pred" aria-label="${t.predchozi}">←</button><button class="po" aria-label="${t.nasledujici}">→</button></dialog>`;
     for (const p of P.filter(p => p.stranky)) p.obr.forEach((o, i) => {   // stránky jednotlivých obálek
@@ -148,20 +155,20 @@ ${L > 2 ? `<nav class="sousede">${pole(rel, p, p.obr[(i + L - 1) % L], t.predcho
     P.forEach((p, i) => {
       const dalsi = P[(i + 1) % P.length], nazev = v(p.nazev, j); let n = 0;
       const udaje = [[t.role, v(p.role, j)], [t.klient, v(p.klient, j)], [t.s, v(p.spoluprace, j)], [t.misto, v(p.misto, j)], [t.rok, v(p.rok, j)]].filter(x => x[1]);
-      strana('p:' + p.slug, { titul: nazev, popis: [].concat(v(p.text, j))[0], barva: p.barva, trida: 'projekt', telo: rel => `<div class="hero" style="${barvy(p)}"><h1>${titulek(nazev)}</h1>${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(rel, p.obr[0], '60vw', '', '')}</div>` : ''}</div>
+      strana('p:' + p.slug, { titul: nazev, popis: [].concat(v(p.text, j))[0], barva: p.barva, trida: 'projekt', telo: rel => `<div class="hero" ${barvy(p)}><h1>${titulek(nazev)}</h1>${p.postava ? postava(p.postava) : p.obr[0] ? `<div class="postava foto">${img(rel, p.obr[0], '60vw', '', '')}</div>` : ''}</div>
 <div class="uvodnik"><div class="text">${[].concat(v(p.text, j)).filter(Boolean).map(x => `<p>${odst(x)}</p>`).join('')}${(p.odkazy ?? []).map(o => `<p><a href="${esc(o.url)}" rel="noopener">${esc(v(o.text, j))}</a></p>`).join('')}</div>
 <dl>${udaje.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
 ${p.stranky ? `<div class="pole">${p.obr.map(o => pole(rel, p, o)).join('')}</div>` : p.galerie.map(g => `<section class="cast">${v(g.nazev, j) ? `<div class="casthlava"><h2>${titulek(v(g.nazev, j))}</h2>${v(g.text, j) ? `<p>${odst(v(g.text, j))}</p>` : ''}</div>` : ''}<div class="galerie ${p.mrizka === 'obalky' ? 'obalky' : ''}">${g.obr.map(o => { n++; const pop = v(o.popis, j), alt = pop || `${nazev}${v(g.nazev, j) ? ', ' + v(g.nazev, j) : ''}, ${t.obrazek} ${n}`; return `<a class="snimek" style="--p:${(o.w / o.h).toFixed(3)}" href="${rel(`o/${o.id}-${o.sirky.at(-1)}.webp`)}" data-popis="${esc(pop)}">${img(rel, o, p.mrizka === 'obalky' ? '(min-width:900px) 20vw, 45vw' : '(min-width:900px) 45vw, 95vw', alt)}</a>`; }).join('')}</div></section>`).join('')}
 ${p.foto ? `<p class="autori">${esc(v(p.foto, j))}</p>` : ''}
 ${lupa(nazev)}
-${dalsi !== p ? `<a class="dalsi" style="${barvy(dalsi)}" href="${rel(kam('p:' + dalsi.slug))}"><span class="maly">${t.dalsi}</span>${titulek(v(dalsi.nazev, j))}${postava(dalsi.postava)}</a>` : ''}` });
+${dalsi !== p ? `<a class="dalsi" ${barvy(dalsi)} href="${rel(kam('p:' + dalsi.slug))}"><span class="maly">${t.dalsi}</span>${titulek(v(dalsi.nazev, j))}${postava(dalsi.postava)}</a>` : ''}` });
     });
 
     const o = web.omne, s = o.seznam;
-    strana('omne', { titul: t.omne, barva: o.barva, trida: 'omne', telo: () => `<div class="hero" style="${barvy(o)}"><h1>${titulek(t.omne)}</h1><div class="text">${[].concat(v(o.text, j)).map(x => `<p>${odst(x)}</p>`).join('')}${web.email ? `<p><a href="mailto:${esc(web.email)}">${esc(web.email)}</a></p>` : ''}${web.instagram ? `<p><a href="${esc(web.instagram)}" rel="me noopener">Instagram</a></p>` : ''}</div>${postava(o.postava)}</div>
+    strana('omne', { titul: t.omne, barva: o.barva, trida: 'omne', telo: () => `<div class="hero" ${barvy({ ...o, slug: 'o-mne' })}><h1>${titulek(t.omne)}</h1><div class="text">${[].concat(v(o.text, j)).map(x => `<p>${odst(x)}</p>`).join('')}${web.email ? `<p><a href="mailto:${esc(web.email)}">${esc(web.email)}</a></p>` : ''}${web.instagram ? `<p><a href="${esc(web.instagram)}" rel="me noopener">Instagram</a></p>` : ''}</div>${postava(o.postava)}</div>
 ${s?.polozky?.length ? `<section class="seznam"><h2>${titulek(v(s.nadpis, j))}</h2><p>${esc(v(s.uvod, j))}</p><ul>${s.polozky.map(x => `<li><span>${esc(x.rok)}</span><a href="${esc(x.url)}" rel="noopener">${esc(v(x.nazev, j))}</a></li>`).join('')}</ul></section>` : ''}` });
 
-    if (j === 'cs') pis('404.html', `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 – ${esc(web.jmeno)}</title><base href="${adresa ? new URL(adresa + '/').pathname : '/'}"><link rel="icon" href="ikona.svg"><link rel="stylesheet" href="s-${ver}.css"><script src="s-${ver}.js" defer></script></head><body><main><div class="hero ztraceno" style="--barva:#377a2f;--pismo:#ded6d3"><h1>${titulek(t.nenalezeno)}</h1>${postava('ovce')}<p class="text"><a href="./">${t.zpet} / ${T.en.zpet}</a></p></div></main></body></html>`);
+    if (j === 'cs') pis('404.html', `<!doctype html><html lang="cs" data-paleta="${PALETA}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 – ${esc(web.jmeno)}</title><base href="${adresa ? new URL(adresa + '/').pathname : '/'}"><link rel="icon" href="ikona.svg"><link rel="stylesheet" href="s-${ver}.css"><script src="s-${ver}.js" defer></script></head><body><main><div class="hero ztraceno" style="--barva:#377a2f;--pismo:#ded6d3"><h1>${titulek(t.nenalezeno)}</h1>${postava('ovce')}<p class="text"><a href="./">${t.zpet} / ${T.en.zpet}</a></p></div></main></body></html>`);
   }
   if (process.argv.includes('--sleduj')) srovnani(web, ver);
   pis('.nojekyll', ''); if (adresa) pis('robots.txt', 'User-agent: *\nAllow: /\n');

@@ -1,24 +1,34 @@
-/* Logo: O v příjmení hraje. Třídy přidává web.js: skok, kolo, slunce, vlna, kouka (a pali = laser) */
-.logo{--skok:-430px;font-size:calc(clamp(27px,3vw,46px)*var(--meritko));line-height:1;display:block;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.logo .slovo{display:inline-block;height:1.15em;overflow:visible;fill:currentColor;vertical-align:middle}.logo .slovo+.slovo{margin-left:.04em}
-.zuby,.paprsky path{transform:scale(0)}.oko{transform:scaleY(0)}.vicko{opacity:0;transition:opacity .1s .2s}.logo.kouka .vicko{opacity:1;transition-delay:0s}.belmo{fill:var(--papir)}.zornice{fill:var(--inkoust);transition:fill .18s}
-@keyframes skok{0%{transform:none;animation-timing-function:cubic-bezier(.3,0,.5,1)}16%{transform:scale(1.14,.82);animation-timing-function:cubic-bezier(.1,.6,.35,1)}46%{transform:translateY(var(--skok)) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.85,.4)}72%{transform:scale(1.1,.88);animation-timing-function:cubic-bezier(.2,.6,.4,1)}86%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:none}}
-@keyframes zuby{0%,100%{transform:scale(0)}16%,84%{transform:scale(1)}}
-@keyframes otocka{to{transform:rotate(360deg)}}
+/* Logo: O v příjmení je oko a hraje. Třídy přidává web.js: l-mrk, l-pohled, l-skok, l-kolo, l-slunce, l-vlna, l-pali (laser).
+   Začínají na l-, aby se nepotkaly s třídami postav (kolo, mrk…) v postavy.css. */
+.logo{--skok:-.43em;--ut:.8em;--uhel:165deg;font-size:calc(clamp(27px,3vw,46px)*var(--meritko));line-height:1;display:block;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.logo .slovo{position:relative;display:inline-block;height:1.15em;fill:currentColor;vertical-align:middle}.logo .slovo div{position:absolute;inset:0}.logo svg{position:absolute;display:block;overflow:visible}.logo .slovo+.slovo{margin-left:.04em}
+.paprsek{transform:scale(0)}.zuby{opacity:0}.belmo,.odlesk{fill:var(--papir)}.zornice{fill:var(--inkoust);transition:fill .18s,transform .4s cubic-bezier(.3,0,.2,1)}
+@keyframes skok{0%{transform:none;animation-timing-function:cubic-bezier(.3,0,.5,1)}16%{transform:scale(1.14,.82);animation-timing-function:cubic-bezier(.1,.6,.35,1)}46%{transform:translateY(var(--skok)) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.85,.4)}72%{transform:scale(1.1,.88);animation-timing-function:cubic-bezier(.2,.6,.4,1)}86%{transform:translateY(-.034em);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:none}}
+/* kolo: O se změní v ozubené kolo, kutálí se doprava a zpátky a písmena před ním utíkají (--ut = jak daleko, --uhel = o kolik se přitom otočí) */
+@keyframes zuby{0%{transform:scale(.7);opacity:0}7%,93%{transform:none;opacity:1}100%{transform:scale(.7);opacity:0}}
+@keyframes zmiz{0%,100%{transform:none;opacity:1}7%,93%{transform:scale(.8);opacity:0}}
+@keyframes kutal{0%,8%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}46%,54%{transform:translateX(var(--ut));animation-timing-function:cubic-bezier(.5,0,.2,1)}92%,100%{transform:none}}
+@keyframes otocka{0%,8%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}46%,54%{transform:rotate(var(--uhel));animation-timing-function:cubic-bezier(.5,0,.2,1)}92%,100%{transform:none}}
+@keyframes utek{0%,4%{translate:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}41%,58%{translate:var(--kam) 0;animation-timing-function:cubic-bezier(.5,0,.2,1)}96%,100%{translate:none}}
+@keyframes cupity{0%,6%,40%,60%,95%,100%{transform:none}14%,68%{transform:translateY(-.09em) rotate(9deg)}21%,76%{transform:rotate(-6deg)}29%,84%{transform:translateY(-.06em) rotate(6deg)}}
 @keyframes paprsek{0%,100%{transform:scale(0)}30%,70%{transform:scale(1)}50%{transform:scale(1.07)}}
-@keyframes vlna{0%,100%{transform:none}45%{transform:translateY(-90px)}}
-.logo.skok .herec{animation:skok .85s both}
-.logo.kolo .zuby{animation:zuby 2.8s cubic-bezier(.4,0,.2,1) both}.logo.kolo .tocna{animation:otocka 2.8s cubic-bezier(.45,0,.3,1) both}
-.logo.slunce .paprsky path{animation:paprsek 2.2s ease-in-out both}
-.logo.vlna .p{animation:vlna .7s calc(var(--i)*45ms) ease-in-out both}
-.oko{transition:transform .28s cubic-bezier(.3,0,.2,1)}.logo.kouka .oko{transform:none}.logo.mrk .oko{transform:scaleY(.06);transition-duration:.09s}
-.logo.pali .zornice{fill:#e0182d}
-@media (max-width:560px){.logo{--skok:-110px;font-size:calc(23px*var(--meritko));white-space:normal}.logo .slovo{display:block;height:1.15em;margin:0!important}.logo .slovo+.slovo{margin-top:-.2em!important}}
+@keyframes vlna{0%,100%{transform:none}45%{transform:translateY(-.09em)}}
+.logo.l-skok .herec{animation:skok .85s both}
+.logo.l-kolo .zuby{animation:zuby 3.2s ease-out both}.logo.l-kolo .prstenec{animation:zmiz 3.2s ease-out both}.logo.l-kolo .tocna{animation:otocka 3.2s both}.logo.l-kolo .herec{animation:kutal 3.2s both}
+.logo.l-kolo .oko{animation:zmiz 3.2s ease-out both}
+.logo.l-kolo .za{--kam:calc(var(--ut) + (var(--i) - 6)*.035em);animation:utek 3.2s both,cupity 3.1s calc((14 - var(--i))*16ms) ease-in-out both}
+.logo.l-slunce .paprsek{animation:paprsek 2.2s ease-in-out both}
+.logo.l-vlna .p{animation:vlna .7s calc(var(--i)*45ms) ease-in-out both}
+.oko{transition:transform .2s cubic-bezier(.3,0,.2,1)}.logo.l-mrk .oko{transform:scaleY(.05);transition-duration:.09s}
+.logo.l-pohled .zornice{animation:pohled 2.6s cubic-bezier(.5,0,.2,1) both}@keyframes pohled{0%,100%{transform:none}14%,38%{transform:translate(var(--vlevo))}54%,82%{transform:translate(var(--vpravo))}}
+.logo.l-pali .zornice{fill:#e0182d}
+@media (max-width:560px){.logo{--skok:-.11em;--ut:.3em;--uhel:62deg;font-size:calc(23px*var(--meritko));white-space:normal}.logo .slovo{display:block;height:1.15em;margin:0!important}.logo .slovo+.slovo{margin-top:-.2em!important}}
 @media (max-width:350px){.logo{font-size:calc(19px*var(--meritko))}}
 /* laser z oka do myši */
-.laser{position:fixed;left:0;top:0;z-index:50;pointer-events:none}
-.laser i{position:absolute;left:0;top:-3px;height:6px;width:100vmax;background:#e0182d;transform-origin:0 50%;transform:scaleX(0)}
-.laser b{position:absolute;left:-30px;top:-30px;width:60px;height:60px;background:#e0182d;clip-path:polygon(50% 0,58% 32%,85% 15%,68% 42%,100% 50%,68% 58%,85% 85%,58% 68%,50% 100%,42% 68%,15% 85%,32% 58%,0 50%,32% 42%,15% 15%,42% 32%);opacity:0}
+.laser{contain:layout style;position:fixed;left:0;top:0;z-index:50;pointer-events:none}
+.laser i,.laser b{will-change:transform}
+.laser i{position:absolute;left:0;top:-3px;height:6px;width:var(--plna);background:#e0182d;transform-origin:0 50%;transform:scaleX(0)}
+.laser b{position:absolute;left:-30px;top:-30px;width:60px;height:60px;background:#e0182d;clip-path:polygon(50% 0,58% 32%,85% 15%,68% 42%,100% 50%,68% 58%,85% 85%,58% 68%,50% 100%,42% 68%,15% 85%,32% 58%,0 50%,32% 42%,15% 15%,42% 32%);transform:scale(0)}
 
 /* TITULKY: písmena vyjedou zpoza hrany, při najetí myší se protočí */
 .titulek{display:block;font-family:var(--titulky),var(--text),sans-serif;font-weight:var(--vaha);line-height:1.04;font-size:min(1em*var(--meritko),var(--vejde,100vw)/var(--w))}

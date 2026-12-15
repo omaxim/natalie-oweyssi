@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "dev": "node build.mjs --sleduj"
+    "dev": "node --watch build.mjs --sleduj"
   },
   "engines": { "node": ">=20" },
   "dependencies": { "opentype.js": "1.3.4", "sharp": "^0.34.0" }

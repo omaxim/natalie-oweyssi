@@ -1,0 +1,139 @@
+{
+  "puvodni": { "nazev": { "cs": "Původní", "en": "Original" } },
+  "bez-ruzove": {
+    "nazev": { "cs": "Bez růžové", "en": "No pink" },
+    "projekty": {
+      "grebovka":  { "barva": "#8fb5ad", "pismo": "#1b1950", "kresba": { "#ded6d3": "#f3ead2" } },
+      "povalec":   { "barva": "#246b3b", "pismo": "#fed96e", "kresba": { "#f48bb1": "#fed96e" } },
+      "obalky":    { "kresba": { "#b96d9b": "#f08a24" } },
+      "o-mne":     { "kresba": { "#c58c81": "#d9a62a" } }
+    }
+  },
+  "tlumena": {
+    "nazev": { "cs": "Tlumená růžová", "en": "Dusty pink" },
+    "projekty": {
+      "jihlava":   { "barva": "#cd6947", "pismo": "#1b1938" },
+      "povalec":   { "barva": "#3f5842", "pismo": "#e3b9ac", "kresba": { "#f48bb1": "#d9a08f" } },
+      "grebovka":  { "barva": "#c9a197", "pismo": "#252350", "kresba": { "#000080": "#252350" } },
+      "plzenska":  { "barva": "#bd9a60" },
+      "obalky":    { "barva": "#4c5f7c", "kresba": { "#b96d9b": "#c58c81" } }
+    }
+  },
+  "les-a-more": {
+    "nazev": { "cs": "Les a moře", "en": "Forest and sea" }, "papir": "#e2e0d4", "inkoust": "#123a3c", "voda": "#31629c",
+    "projekty": {
+      "dobrodruh": { "barva": "#123a3c", "kresba": { "#3f72b5": "#4d9a92" } },
+      "jihlava":   { "barva": "#8fb5ad", "pismo": "#123a3c", "kresba": { "#f08a24": "#8fb5ad", "#252350": "#123a3c" } },
+      "povalec":   { "barva": "#017960", "pismo": "#f3ead2", "kresba": { "#f48bb1": "#fed96e" } },
+      "grebovka":  { "barva": "#a9b98a", "pismo": "#1b3a2a", "kresba": { "#000080": "#1b4a3a", "#ded6d3": "#f3ead2" } },
+      "zatlanka":  { "barva": "#899e99", "pismo": "#102c2e" },
+      "plzenska":  { "barva": "#d9c48a", "pismo": "#123a3c" },
+      "obalky":    { "kresba": { "#b96d9b": "#fed96e" } },
+      "o-mne":     { "kresba": { "#c58c81": "#899e99" } }
+    }
+  },
+  "plakat": {
+    "nazev": { "cs": "Plakát", "en": "Poster" }, "papir": "#f1e8d6", "inkoust": "#1d1b3f", "voda": "#b3182d",
+    "projekty": {
+      "dobrodruh": { "barva": "#1d1b3f", "pismo": "#f1e8d6" },
+      "jihlava":   { "barva": "#f08a24", "pismo": "#1d1b3f" },
+      "povalec":   { "barva": "#b3182d", "pismo": "#fed96e", "kresba": { "#f48bb1": "#fed96e" } },
+      "grebovka":  { "barva": "#fed96e", "pismo": "#1d1b3f", "kresba": { "#f6c445": "#f08a24", "#ded6d3": "#ffffff", "#000080": "#1d1b3f" } },
+      "zatlanka":  { "barva": "#f1e8d6", "pismo": "#1d1b3f", "kresba": { "#ded6d3": "#ffffff" } },
+      "plzenska":  { "barva": "#6fa8c9", "pismo": "#1d1b3f", "kresba": { "#4b9aa1": "#f08a24" } },
+      "obalky":    { "barva": "#017960", "pismo": "#f1e8d6", "kresba": { "#b96d9b": "#fed96e" } },
+      "o-mne":     { "barva": "#1f4f8f", "kresba": { "#c58c81": "#fed96e" } }
+    }
+  },
+  "zeme": {
+    "nazev": { "cs": "Země", "en": "Earth" }, "papir": "#e4dac8", "inkoust": "#3a2420", "voda": "#5b6f58",
+    "projekty": {
+      "dobrodruh": { "barva": "#3a2420", "kresba": { "#3f72b5": "#c1683f" } },
+      "jihlava":   { "barva": "#d08a3c", "pismo": "#2c1a17" },
+      "povalec":   { "barva": "#5d6b3c", "pismo": "#f3ead2", "kresba": { "#f48bb1": "#e8c98a" } },
+      "grebovka":  { "barva": "#d8bd97", "pismo": "#3a2420", "kresba": { "#000080": "#5b2024", "#ded6d3": "#f6efe0" } },
+      "zatlanka":  { "barva": "#a3998a", "pismo": "#2c1a17" },
+      "plzenska":  { "barva": "#c9a24a", "pismo": "#2c1a17" },
+      "obalky":    { "barva": "#8f3b2a", "pismo": "#f3ead2", "kresba": { "#b96d9b": "#e0a84e" } },
+      "o-mne":     { "barva": "#3f5842", "kresba": { "#c58c81": "#c9a24a" } }
+    }
+  },
+  "noc": {
+    "nazev": { "cs": "Noc", "en": "Night" }, "papir": "#17162b", "inkoust": "#e9dfca", "voda": "#0f4a52",
+    "projekty": {
+      "dobrodruh": { "barva": "#252350", "pismo": "#e9dfca", "kresba": { "#3f72b5": "#d9a62a" } },
+      "jihlava":   { "barva": "#7a2436", "pismo": "#f6cf8a", "kresba": { "#b3182d": "#f08a24", "#8c1023": "#b85f12" } },
+      "povalec":   { "barva": "#0f4a52", "pismo": "#fed96e", "kresba": { "#f48bb1": "#fed96e" } },
+      "grebovka":  { "barva": "#3b2a5c", "pismo": "#e9dfca", "kresba": { "#000080": "#17162b" } },
+      "zatlanka":  { "barva": "#2f3d4f", "pismo": "#e9dfca", "kresba": { "#252350": "#17162b", "#3c4d75": "#8aa6c9" } },
+      "plzenska":  { "barva": "#1f3b2f", "pismo": "#e9dfca" },
+      "obalky":    { "barva": "#12324f", "pismo": "#e9dfca", "kresba": { "#b96d9b": "#e0703a" } },
+      "o-mne":     { "barva": "#252350", "kresba": { "#c58c81": "#d9a62a" } }
+    }
+  },
+  "pastel": {
+    "nazev": { "cs": "Pastel", "en": "Pastel" }, "papir": "#f6f1e7", "inkoust": "#2b2d4a", "voda": "#8fbcc0",
+    "projekty": {
+      "dobrodruh": { "barva": "#a9c3dd", "pismo": "#2b2d4a", "kresba": { "#ded6d3": "#2b2d4a", "#3f72b5": "#c2553c" } },
+      "jihlava":   { "barva": "#f5c39a", "pismo": "#2b2d4a", "kresba": { "#ded6d3": "#fffaf0" } },
+      "povalec":   { "barva": "#b5d3b0", "pismo": "#24472f", "kresba": { "#f48bb1": "#2f6b45" } },
+      "grebovka":  { "barva": "#f2dc9b", "pismo": "#2b2d4a", "kresba": { "#000080": "#2b2d4a", "#ded6d3": "#fffaf0", "#f6c445": "#e08a3c" } },
+      "zatlanka":  { "barva": "#d3cbe0", "pismo": "#2b2d4a" },
+      "plzenska":  { "barva": "#f0d5c4", "pismo": "#2b2d4a" },
+      "obalky":    { "barva": "#a8d1cc", "pismo": "#1f3f4a", "kresba": { "#b96d9b": "#d2694a", "#ded6d3": "#fffaf0" } },
+      "o-mne":     { "barva": "#a9c3dd", "pismo": "#2b2d4a", "kresba": { "#c58c81": "#2b2d4a", "#ded6d3": "#fff3cf" } }
+    }
+  },
+  "citrusy": {
+    "nazev": { "cs": "Citrusy", "en": "Citrus" }, "papir": "#fbf3d6", "inkoust": "#1f3d2b", "voda": "#2c7d45",
+    "projekty": {
+      "dobrodruh": { "barva": "#1f3d2b", "pismo": "#fbf3d6", "kresba": { "#3f72b5": "#f0a51f" } },
+      "jihlava":   { "barva": "#f08a24", "pismo": "#1f2a1c" },
+      "povalec":   { "barva": "#fed94a", "pismo": "#1f3d2b", "kresba": { "#f48bb1": "#2c7d45" } },
+      "grebovka":  { "barva": "#b9cf5a", "pismo": "#1f3d2b", "kresba": { "#000080": "#1f3d2b", "#ded6d3": "#fbf3d6", "#f6c445": "#f08a24" } },
+      "zatlanka":  { "barva": "#f7c873", "pismo": "#1f3d2b" },
+      "plzenska":  { "barva": "#e5672a", "pismo": "#1c1a12" },
+      "obalky":    { "barva": "#226538", "pismo": "#fbf3d6", "kresba": { "#b96d9b": "#f0a51f" } },
+      "o-mne":     { "barva": "#1f5a3a", "pismo": "#fbf3d6", "kresba": { "#c58c81": "#f0a51f" } }
+    }
+  },
+  "namornik": {
+    "nazev": { "cs": "Námořník", "en": "Sailor" }, "papir": "#f2ece0", "inkoust": "#14284b", "voda": "#2a5c97",
+    "projekty": {
+      "dobrodruh": { "barva": "#14284b", "pismo": "#f2ece0", "kresba": { "#3f72b5": "#d0342c" } },
+      "jihlava":   { "barva": "#e8dcc3", "pismo": "#14284b", "kresba": { "#ded6d3": "#ffffff", "#252350": "#14284b", "#6a2c8c": "#2a5c97", "#4d1c69": "#14284b" } },
+      "povalec":   { "barva": "#c22b27", "pismo": "#fff6e4", "kresba": { "#f48bb1": "#f2ece0" } },
+      "grebovka":  { "barva": "#9cc0dc", "pismo": "#14284b", "kresba": { "#000080": "#14284b", "#ded6d3": "#ffffff", "#f6c445": "#d0342c" } },
+      "zatlanka":  { "barva": "#f2ece0", "pismo": "#14284b", "kresba": { "#252350": "#14284b", "#ded6d3": "#ffffff" } },
+      "plzenska":  { "barva": "#e5b64a", "pismo": "#14284b" },
+      "obalky":    { "barva": "#2a5c97", "pismo": "#fff6e4", "kresba": { "#b96d9b": "#f2ece0", "#ded6d3": "#d0342c" } },
+      "o-mne":     { "barva": "#14284b", "pismo": "#f2ece0", "kresba": { "#c58c81": "#d0342c" } }
+    }
+  },
+  "modrotisk": {
+    "nazev": { "cs": "Modrotisk", "en": "Blueprint" }, "papir": "#e9edf1", "inkoust": "#182c5e", "voda": "#2f5aa0",
+    "projekty": {
+      "dobrodruh": { "barva": "#182c5e", "pismo": "#e9edf1", "kresba": { "#ded6d3": "#e9edf1", "#3f72b5": "#7fa3d6" } },
+      "jihlava":   { "barva": "#a9c0de", "pismo": "#182c5e", "kresba": { "#ded6d3": "#f6f8fa", "#252350": "#182c5e", "#6a2c8c": "#2f5aa0", "#4d1c69": "#182c5e", "#b3182d": "#24437f", "#8c1023": "#182c5e", "#ffd96e": "#e9edf1" } },
+      "povalec":   { "barva": "#2f5aa0", "pismo": "#f6f8fa", "kresba": { "#f48bb1": "#dbe5f1" } },
+      "grebovka":  { "barva": "#cfdcec", "pismo": "#182c5e", "kresba": { "#000080": "#182c5e", "#ded6d3": "#ffffff", "#f6c445": "#7fa3d6" } },
+      "zatlanka":  { "barva": "#86a5cd", "pismo": "#12224a", "kresba": { "#b5492f": "#2f5aa0", "#8f3320": "#24437f", "#252350": "#182c5e", "#ded6d3": "#f6f8fa", "#3c4d75": "#182c5e" } },
+      "plzenska":  { "barva": "#dfe7f0", "pismo": "#182c5e", "kresba": { "#2b7a83": "#2f5aa0", "#4b9aa1": "#7fa3d6", "#e8c34a": "#a9c0de", "#252350": "#182c5e", "#ded6d3": "#f6f8fa" } },
+      "obalky":    { "barva": "#24437f", "pismo": "#e9edf1", "kresba": { "#b96d9b": "#a9c0de", "#ded6d3": "#ffffff" } },
+      "o-mne":     { "barva": "#182c5e", "pismo": "#e9edf1", "kresba": { "#c58c81": "#7fa3d6" } }
+    }
+  },
+  "svestka": {
+    "nazev": { "cs": "Švestka", "en": "Plum" }, "papir": "#ebe2dc", "inkoust": "#3a1f3d", "voda": "#5a3a6b",
+    "projekty": {
+      "dobrodruh": { "barva": "#3a1f3d", "pismo": "#ebe2dc", "kresba": { "#3f72b5": "#b0703f" } },
+      "jihlava":   { "barva": "#d9963f", "pismo": "#2f1832" },
+      "povalec":   { "barva": "#5a3a6b", "pismo": "#f3dfb0", "kresba": { "#f48bb1": "#e8bf6a" } },
+      "grebovka":  { "barva": "#c3b3cf", "pismo": "#3a1f3d", "kresba": { "#000080": "#3a1f3d", "#ded6d3": "#f6f0ea" } },
+      "zatlanka":  { "barva": "#a79aa8", "pismo": "#2f1832", "kresba": { "#252350": "#3a1f3d" } },
+      "plzenska":  { "barva": "#c9b35f", "pismo": "#2f1832", "kresba": { "#2b7a83": "#6a4a7d", "#4b9aa1": "#9477a6" } },
+      "obalky":    { "barva": "#7a2f4f", "pismo": "#f3e4d6", "kresba": { "#b96d9b": "#e8bf6a" } },
+      "o-mne":     { "barva": "#5a3a6b", "pismo": "#ebe2dc", "kresba": { "#c58c81": "#e8bf6a" } }
+    }
+  }
+}

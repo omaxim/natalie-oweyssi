@@ -41,7 +41,11 @@ export function vrstvy(svg, jmeno = '') {
     const [x, y, X, Y] = [Math.floor(b[0] - 2), Math.floor(b[1] - 2), Math.ceil(b[2] + 2), Math.ceil(b[3] + 2)], w = X - x, h = Y - y;
     out += `<svg viewBox="${x} ${y} ${w} ${h}"${pravidlo ? ` fill-rule="${pravidlo}"` : ''} style="left:${c((x - vx) / vw * 100)}%;top:${c((y - vy) / vh * 100)}%;width:${c(w / vw * 100)}%;height:${c(h / vh * 100)}%">${sada.map(p => `<path${p.a} d="${p.d}"/>`).join('')}</svg>`; sada = [];
   };
-  const pocatek = (s, m) => { const o = s?.match(/transform-origin:\s*([-\d.]+)(?:px)?\s+([-\d.]+)/); if (!o) return ''; const [x, y] = bod(m, +o[1], +o[2]); return ` style="transform-origin:${c((x - vx) / vw * 100)}% ${c((y - vy) / vh * 100)}%"`; };
+  const pocatek = (s = '', m) => {   // transform-origin v procentech, vlastní proměnné (--i) beze změny
+    const st = s.match(/--[\w-]+:[^;]+/g) ?? [], o = s.match(/transform-origin:\s*([-\d.]+)(?:px)?\s+([-\d.]+)/);
+    if (o) { const [x, y] = bod(m, +o[1], +o[2]); st.push(`transform-origin:${c((x - vx) / vw * 100)}% ${c((y - vy) / vh * 100)}%`); }
+    return st.length ? ` style="${st.join(';')}"` : '';
+  };
   const telo = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<!--[\s\S]*?-->/g, '');
   for (const [tag] of telo.matchAll(/<[^>]+>/g)) {
     if (tag.startsWith('</g')) { const z = zas.pop(); if (z.div) { vypis(); out += '</div>'; } }
