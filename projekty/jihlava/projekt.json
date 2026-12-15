@@ -1,0 +1,71 @@
+{
+  "uvod": true,
+  "poradi": 20,
+  "postava": "lampiony",
+  "barva": "#f08a24",
+  "pismo": "#252350",
+  "rok": "2024–2026",
+  "nazev": {
+    "cs": "Ji.hlava",
+    "en": "Ji.hlava"
+  },
+  "role": {
+    "cs": "Architektura festivalu",
+    "en": "Festival architecture"
+  },
+  "klient": {
+    "cs": "MFDF Ji.hlava",
+    "en": "Ji.hlava International Documentary Film Festival"
+  },
+  "misto": "DKO, Jihlava",
+  "text": {
+    "cs": [
+      "Každý říjen dostane průčelí jihlavského kulturního domu DKO novou instalaci. Tři ročníky, pokaždé z jiného materiálu."
+    ],
+    "en": [
+      "Every October the front of the DKO cultural centre in Jihlava gets a new installation. Three editions so far, each in a different material."
+    ]
+  },
+  "casti": {
+    "2026": {
+      "nazev": {
+        "cs": "2026: Lampiony",
+        "en": "2026: Lanterns"
+      },
+      "text": {
+        "cs": "Volně zavěšené červené a fialové lampiony, které mění barvu a intenzitu světla. Spolupráce: Dáda Němeček.",
+        "en": "Freely hung red and purple lanterns that change the colour and intensity of their light. With Dáda Němeček."
+      }
+    },
+    "2025": {
+      "nazev": {
+        "cs": "2025: Dřevěné rámy",
+        "en": "2025: Timber frames"
+      },
+      "text": {
+        "cs": "Osvětlená konstrukce z dřevěných hranolů s trojúhelníkovými prapory.",
+        "en": "A lit structure of timber frames with triangular banners."
+      }
+    },
+    "2024": {
+      "nazev": {
+        "cs": "2024: Červená látka",
+        "en": "2024: Red fabric"
+      },
+      "text": {
+        "cs": "Pruhy červené látky natažené ze sloupů průčelí přes ulici až do parku a dovnitř do foyer.",
+        "en": "Lengths of red fabric stretched from the columns of the façade across the street to the park, and into the foyer."
+      }
+    }
+  },
+  "foto": {
+    "cs": "Foto: fotografický tým MFDF Ji.hlava (Jan Hromádko, Štefan Berec, Radek Lavička a další)",
+    "en": "Photos: Ji.hlava IDFF photo team (Jan Hromádko, Štefan Berec, Radek Lavička and others)"
+  },
+  "odkazy": [
+    {
+      "text": "ji-hlava.cz",
+      "url": "https://www.ji-hlava.cz/"
+    }
+  ]
+}

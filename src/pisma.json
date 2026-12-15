@@ -1,0 +1,7 @@
+{
+  "gabarito":     { "nazev": "Gabarito",              "vaha": 900, "rozsah": "400 900", "text": true },
+  "bricolage":    { "nazev": "Bricolage Grotesque",   "vaha": 800, "rozsah": "400 800", "text": true },
+  "dela":         { "nazev": "Dela Gothic One",       "vaha": 400, "rozsah": "400",     "meritko": 0.86 },
+  "fraunces":     { "nazev": "Fraunces",              "vaha": 900, "rozsah": "900" },
+  "bigshoulders": { "nazev": "Big Shoulders Display", "vaha": 900, "rozsah": "900",     "meritko": 1.22 }
+}

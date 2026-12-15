@@ -1,0 +1,41 @@
+{
+  "uvod": true,
+  "poradi": 40,
+  "postava": "grebovka",
+  "barva": "#e6a9b8",
+  "pismo": "#000080",
+  "rok": "2020",
+  "nazev": {
+    "cs": "Bydlení u Grébovky",
+    "en": "Housing at Grébovka"
+  },
+  "role": {
+    "cs": "Diplomní projekt",
+    "en": "Master's thesis"
+  },
+  "klient": {
+    "cs": "FA ČVUT, ateliér Kuzemenský",
+    "en": "FA CTU in Prague, Kuzemenský studio"
+  },
+  "misto": {
+    "cs": "Praha",
+    "en": "Prague"
+  },
+  "text": {
+    "cs": [
+      "Bytový dům s věží na svahu u pražské Grébovky: byty, kavárna, klubovna a nájemní prostory v parteru."
+    ],
+    "en": [
+      "A residential building with a tower on the slope by Grébovka park in Prague: flats, a café, a clubroom and rental spaces on the ground floor."
+    ]
+  },
+  "odkazy": [
+    {
+      "text": {
+        "cs": "Projekt na webu FA ČVUT",
+        "en": "The project at FA CTU"
+      },
+      "url": "https://www.fa.cvut.cz/cs/galerie/diplomove-prace/27740-bydleni-u-grebovky"
+    }
+  ]
+}

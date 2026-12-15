@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cache/
+.DS_Store
+# velké originály a rešerše zůstávají jen v počítači
+originaly/
+research/

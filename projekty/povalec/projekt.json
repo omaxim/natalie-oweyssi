@@ -1,0 +1,57 @@
+{
+  "uvod": true,
+  "poradi": 30,
+  "postava": "povalec",
+  "barva": "#2c7d45",
+  "pismo": "#f7b3cb",
+  "nazev": {
+    "cs": "Povaleč",
+    "en": "Povaleč"
+  },
+  "role": {
+    "cs": "Vizuální identita",
+    "en": "Visual identity"
+  },
+  "spoluprace": "Matyáš Kunstmüller",
+  "klient": {
+    "cs": "Festival Povaleč",
+    "en": "Povaleč festival"
+  },
+  "misto": "Valeč",
+  "text": {
+    "cs": [
+      "Letní festival v zámeckém parku ve Valči. Vizuální identita vznikla společně s Matyášem Kunstmüllerem."
+    ],
+    "en": [
+      "A summer festival in the château park in Valeč. The visual identity was made together with Matyáš Kunstmüller."
+    ]
+  },
+  "odkazy": [
+    {
+      "text": "povalec.cz",
+      "url": "https://www.povalec.cz/"
+    }
+  ],
+  "popisky": {
+    "01-plakat-2025.jpg": {
+      "cs": "Plakát 2025",
+      "en": "Poster 2025"
+    },
+    "02-plakat-2024-1.jpg": {
+      "cs": "Plakát 2024",
+      "en": "Poster 2024"
+    },
+    "03-plakat-2024-2.jpg": {
+      "cs": "Plakát 2024",
+      "en": "Poster 2024"
+    },
+    "04-plakat-2023-1.jpg": {
+      "cs": "Plakát 2023",
+      "en": "Poster 2023"
+    },
+    "05-plakat-2022-1.jpg": {
+      "cs": "Plakát 2022",
+      "en": "Poster 2022"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+/* Postavy: každá pohyblivá část je vrstva (viz src/vrstvy.mjs). Animuje se jen transform a opacity,
+   to dělá grafická karta. Hýbe se jen to, co je vidět: web.js dává třídu "hraje". */
+.postava{container-type:size;display:flex;align-items:center;justify-content:center}
+.platno{position:relative;flex:none;width:min(100cqw,100cqh*var(--pomer));aspect-ratio:var(--pomer)}
+.platno div{position:absolute;inset:0}.platno svg{position:absolute;display:block;overflow:visible}
+.platno .vse{transform-origin:50% 62%}
+.platno div{animation-play-state:paused!important}
+.hraje .platno div{animation-play-state:running!important}
+.pruh:not(.otevreny) .platno div{animation-play-state:paused!important}
+
+@keyframes tocit{to{transform:rotate(360deg)}}
+@keyframes houpat{from{transform:rotate(-1.8deg) translateY(.8%)}to{transform:rotate(1.8deg) translateY(-1.2%)}}
+@keyframes vznaset{from{transform:translateY(1.2%)}to{transform:translateY(-2%) rotate(-1deg)}}
+@keyframes mavat{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes kyvat{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes kridlo{from{transform:rotate(7deg)}to{transform:rotate(-13deg) scale(.88)}}
+@keyframes vrtule{from{transform:scaleY(1)}to{transform:scaleY(.1)}}
+@keyframes dychat{from{transform:none}to{transform:scale(1.012,1.022)}}
+.platno .vse{animation:0s ease-in-out infinite alternate}
+.dych{animation:dychat 2.4s ease-in-out infinite alternate!important;transform-origin:50% 100%!important}
+.houp{animation:houpat 2.6s ease-in-out infinite alternate!important}
+.plav,.postava-vzducholod .vse,.postava-balon .vse,.postava-vlastovky .vse,.hejno{animation:vznaset 3s ease-in-out infinite alternate!important}
+.postava-chobotnice .vse,.postava-zralok .vse{animation:houpat 3.2s ease-in-out infinite alternate}
+.kyvadlo{animation:kyvat 2.2s ease-in-out infinite alternate!important}
+.vlaj{animation:vlat 1.5s ease-in-out infinite alternate!important;transform-origin:0 50%!important}@keyframes vlat{from{transform:skewY(-2.2deg) scaleX(1)}to{transform:skewY(2.2deg) scaleX(.97)}}
+.cval{animation:cval .52s cubic-bezier(.4,0,.4,1) infinite alternate!important}@keyframes cval{from{transform:translateY(1%) rotate(1.6deg)}to{transform:translateY(-2.4%) rotate(-1.8deg)}}
+.vypad{animation:vypad 4.5s ease-in-out infinite!important}@keyframes vypad{0%,55%,100%{transform:none}64%{transform:translateX(-3%)}72%{transform:translateX(4%) scaleX(1.02)}84%{transform:translateX(1%)}}
+.jizda{animation:jizda .34s ease-in-out infinite alternate!important}@keyframes jizda{from{transform:translateY(.25%)}to{transform:translateY(-.35%)}}
+
+.kolo{animation:tocit 12s linear infinite}.kolo.zpet{animation-direction:reverse;animation-duration:8s}.k3{animation-duration:15s}.k4.kolo,.k6{animation-duration:5s}
+.postava-pan-zeme .kolo{animation-duration:5s}:is(.postava-pan-autak-a-fantomas,.postava-pan-autak-a-prazske-tajemstvi,.postava-pan-autak-a-templari) .kolo{animation-duration:3.2s}
+.kompas{animation:kompas 9s cubic-bezier(.5,0,.2,1) infinite}@keyframes kompas{0%,8%{transform:none}24%{transform:rotate(58deg)}34%{transform:rotate(38deg)}44%,52%{transform:rotate(45deg)}70%{transform:rotate(-64deg)}80%{transform:rotate(8deg)}90%,100%{transform:none}}
+.vrtule{animation:vrtule .26s ease-in-out infinite alternate}
+.rameno,.ocas,.mav,.ruka{animation:mavat 1.9s ease-in-out infinite alternate}.r2,.mav.zpet{animation-duration:2.4s;animation-direction:alternate-reverse}.r3{animation-duration:1.6s}.r4{animation-duration:2.7s}.ruka{animation-duration:.8s}.ocas{animation-duration:1.4s}
+.kyv{animation:kyvat 1.9s ease-in-out infinite alternate}.kyv.zpet{animation-direction:alternate-reverse;animation-duration:2.2s}
+.list{animation:kyvat 2.8s ease-in-out infinite alternate}.list.zpet{animation-direction:alternate-reverse;animation-duration:3.3s}
+.kridlo{animation:kridlo .55s ease-in-out infinite alternate}.w2,.kridlo.zpet{animation-direction:alternate-reverse}.w3,.w4{animation-duration:.68s}
+.postava-duch-llana-estacada .kridlo{animation-duration:1.1s;animation-direction:alternate}.postava-duch-llana-estacada .kridlo.zpet{animation-name:mavat}
+.postava-ostrov-doktora-moreaua .kridlo{animation-name:mavat;animation-duration:1.3s}
+.lod{animation:houpat 2.2s ease-in-out infinite alternate}.l2.lod{animation-duration:1.8s;animation-delay:-1.2s}
+.platno .hlava{animation:vyt 7s ease-in-out infinite}@keyframes vyt{0%,40%,100%{transform:none}52%,82%{transform:rotate(7deg)}}
+.lava{animation:lava 1.9s ease-out infinite}@keyframes lava{0%{transform:scale(.5) translateY(10%);opacity:1}75%{transform:scale(1.08);opacity:1}100%{transform:scale(1.12);opacity:0}}
+.ovce{animation:hop 3.2s infinite}.o1.ovce{animation-delay:-2.9s}.o2.ovce{animation-delay:-3.05s}@keyframes hop{0%,74%{transform:none;animation-timing-function:cubic-bezier(.15,.6,.4,1)}84%{transform:translateY(-2.4%);animation-timing-function:cubic-bezier(.6,0,.85,.4)}93%,100%{transform:none}}
+.lampion{animation:kyvat 2.2s ease-in-out infinite alternate}.l2.lampion{animation-duration:1.9s;animation-delay:-1s}.l3.lampion{animation-duration:2.5s;animation-delay:-2s}.l4.lampion{animation-duration:2.4s;animation-delay:-3s}
+.svetlo{animation:blik 2.4s ease-in-out infinite alternate}.l2 .svetlo{animation-delay:-2s}.l3 .svetlo{animation-delay:-3.4s}.l4 .svetlo{animation-delay:-1.1s}@keyframes blik{0%,35%{opacity:1}100%{opacity:.45}}
+.sviti{animation:svitit 9s infinite}@keyframes svitit{0%,55%{opacity:1}58%,97%{opacity:0}100%{opacity:1}}
+.roleta{animation:roleta 8s cubic-bezier(.5,0,.2,1) infinite}@keyframes roleta{0%,30%,100%{transform:none}48%,80%{transform:scaleY(.18)}}
+.o1:is(.sviti,.roleta){animation-delay:-2s}.o2:is(.sviti,.roleta){animation-delay:-3.7s}.o3:is(.sviti,.roleta){animation-delay:-5.5s}.o4:is(.sviti,.roleta){animation-delay:-7.1s}
+.pismeno{animation:tanec 2.6s ease-in-out infinite}.p1.pismeno{animation-delay:-.3s}.p2.pismeno{animation-delay:-.6s}.p3.pismeno{animation-delay:-.9s}.p4.pismeno{animation-delay:-1.2s}.p5.pismeno{animation-delay:-1.5s}.p6.pismeno{animation-delay:-1.8s}
+@keyframes tanec{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg) scaleY(.97)}}
+/* díly z obálek */
+.celist{animation:celist 4s ease-in-out infinite}@keyframes celist{0%,50%,100%{transform:none}62%{transform:translateY(-3.4%)}72%{transform:translateY(1.6%)}82%{transform:none}}
+.postava-vlci-krev .celist{animation-name:chnap}@keyframes chnap{0%,50%,100%{transform:none}62%{transform:rotate(7deg)}72%{transform:rotate(-5deg)}82%{transform:none}}
+.kapka{animation:kapka 2.6s ease-in infinite}@keyframes kapka{0%{transform:scaleY(.35)}60%{transform:none;opacity:1}85%{transform:translateY(26%);opacity:1}92%,100%{transform:translateY(30%);opacity:0}}
+.klobouk{animation:smek 5s cubic-bezier(.4,0,.2,1) infinite}@keyframes smek{0%,45%,100%{transform:none}58%,74%{transform:translateY(-3.5%) rotate(-6deg)}}
+.trepot{animation:trepot .7s ease-in-out infinite alternate}.trepot.druhy{animation-duration:.6s;animation-delay:-.3s}@keyframes trepot{from{transform:rotate(-4deg) scaleY(.96)}to{transform:rotate(5deg) scaleY(1.04)}}
+.noha{animation:mavat .52s ease-in-out infinite alternate}.noha.zpet{animation-direction:alternate-reverse}
+.plamen{animation:plamen .34s ease-in-out infinite alternate}@keyframes plamen{from{transform:scale(1.04,.86) skewX(3deg)}to{transform:scale(.94,1.14) skewX(-4deg)}}
+.kour{animation:kour 3.4s ease-in-out infinite}.kour.druhy{animation-delay:-1.6s}@keyframes kour{0%{transform:translateY(2%) scaleY(.8);opacity:0}25%,60%{opacity:1}100%{transform:translateY(-5%) scaleX(1.12);opacity:0}}
+.ucho{animation:ucho 4.2s ease-in-out infinite}.ucho.zpet{animation-delay:-1.3s}@keyframes ucho{0%,60%,82%,100%{transform:none}70%{transform:rotate(-11deg)}76%{transform:rotate(5deg)}}
+.delo{animation:delo 4.5s infinite}@keyframes delo{0%,50%{transform:none;animation-timing-function:ease-out}54%{transform:translate(-4%,4%);animation-timing-function:cubic-bezier(.4,0,.2,1)}80%,100%{transform:none}}
+.klov{animation:klov 4s ease-in-out infinite}@keyframes klov{0%,40%,56%,100%{transform:none}48%,66%{transform:rotate(-9deg)}76%{transform:none}}
+.had{animation:had 2.8s ease-in-out infinite alternate}@keyframes had{from{transform:rotate(-2deg)}to{transform:rotate(2.4deg)}}
+.tep{animation:tep .8s ease-in-out infinite alternate}@keyframes tep{from{transform:scale(.85)}to{transform:scale(1.2)}}
+.mrk{animation:mrk 4.4s infinite}@keyframes mrk{0%,88%,96%,100%{opacity:1}90%,94%{opacity:0}}
+.krok{animation:krok 1.3s ease-in-out infinite alternate}.krok.zpet{animation-direction:alternate-reverse}@keyframes krok{from{transform:rotate(-2.4deg)}to{transform:rotate(2.8deg)}}
+
+/* lodky v patičce plují přes stránku */
+.more .postava{animation:plout 70s linear infinite;animation-play-state:paused}.more .postava.hraje{animation-play-state:running}
+@keyframes plout{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.more .postava{left:12vw}.platno div{animation:none!important}}

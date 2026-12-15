@@ -1,0 +1,41 @@
+{
+  "uvod": true,
+  "poradi": 60,
+  "postava": "plzenska",
+  "barva": "#d9a62a",
+  "pismo": "#252350",
+  "rok": "2015",
+  "nazev": {
+    "cs": "Plzeňská",
+    "en": "Plzeňská"
+  },
+  "role": {
+    "cs": "Školní projekt",
+    "en": "Student project"
+  },
+  "klient": {
+    "cs": "FA ČVUT, ateliér Kuzemenský",
+    "en": "FA CTU in Prague, Kuzemenský studio"
+  },
+  "misto": {
+    "cs": "Praha",
+    "en": "Prague"
+  },
+  "text": {
+    "cs": [
+      "Bytový dům na rušné třídě s fasádou z modrozelené mozaiky."
+    ],
+    "en": [
+      "An apartment building on a busy avenue, clad in blue-green mosaic."
+    ]
+  },
+  "odkazy": [
+    {
+      "text": {
+        "cs": "Projekt na webu ateliéru",
+        "en": "The project at the studio"
+      },
+      "url": "https://www.atelierkuzemensky.cz/natalie-oweyssi-plzenska"
+    }
+  ]
+}

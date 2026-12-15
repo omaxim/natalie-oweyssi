@@ -1,0 +1,37 @@
+{
+  "jmeno": "Natalie Oweyssi",
+  "popis": {
+    "cs": "Natalie Oweyssi: architektka, scénografka a ilustrátorka. Festivalová architektura, obálky audioknih, interiéry a výstavy.",
+    "en": "Natalie Oweyssi: architect, scenographer and illustrator. Festival architecture, audiobook covers, interiors and exhibitions."
+  },
+  "email": "",
+  "instagram": "https://www.instagram.com/the.sound.of.smell/",
+  "pismo": "fraunces",
+  "barva": "#252350",
+  "papir": "#ded6d3",
+  "omne": {
+    "postava": "vlk",
+    "barva": "#005b60",
+    "pismo": "#ded6d3",
+    "text": {
+      "cs": [
+        "Jsem architektka. Vystudovala jsem Fakultu architektury ČVUT v Praze v ateliéru Michala Kuzemenského.",
+        "Navrhuju architekturu a scénografii festivalů, interiéry, kreslím a dělám obálky audioknih pro Tympanum. V ateliéru diptych spolupřipravuju výstavy."
+      ],
+      "en": [
+        "I am an architect. I graduated from the Faculty of Architecture, Czech Technical University in Prague, in the studio of Michal Kuzemenský.",
+        "I design festival architecture and scenography and interiors, and I illustrate and design audiobook covers for Tympanum. At atelier diptych I co-curate exhibitions."
+      ]
+    },
+    "seznam": {
+      "nadpis": { "cs": "Výstavy", "en": "Exhibitions" },
+      "uvod": { "cs": "Atelier diptych, kurátorsky s Josefem Holečkem", "en": "Atelier diptych, co-curated with Josef Holeček" },
+      "polozky": [
+        { "rok": "2026", "nazev": "Eli Havla: Cena architektury", "url": "https://diptych.cz/eli-havla" },
+        { "rok": "2025", "nazev": "Magdalena Uhlířová: So far away from myself...", "url": "https://diptych.cz/magdalena-uhlirova" },
+        { "rok": "2025", "nazev": "Hugo Marek a Eva Suhajek: Jordar", "url": "https://diptych.cz/magdalena-uhlirova-kopie" },
+        { "rok": "2023", "nazev": "Vladěna Bockschneiderová: Z popela", "url": "https://diptych.cz/vladena" }
+      ]
+    }
+  }
+}

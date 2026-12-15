@@ -1,0 +1,41 @@
+{
+  "uvod": true,
+  "poradi": 50,
+  "postava": "zatlanka",
+  "barva": "#988892",
+  "pismo": "#252350",
+  "rok": "2014",
+  "nazev": {
+    "cs": "Na Zatlance",
+    "en": "Na Zatlance"
+  },
+  "role": {
+    "cs": "Školní projekt",
+    "en": "Student project"
+  },
+  "klient": {
+    "cs": "FA ČVUT, ateliér Kuzemenský",
+    "en": "FA CTU in Prague, Kuzemenský studio"
+  },
+  "misto": {
+    "cs": "Praha-Smíchov",
+    "en": "Prague-Smíchov"
+  },
+  "text": {
+    "cs": [
+      "Cihlové bytové domy kolem vnitřního dvora s arkádou."
+    ],
+    "en": [
+      "Brick apartment buildings around an inner courtyard with an arcade."
+    ]
+  },
+  "odkazy": [
+    {
+      "text": {
+        "cs": "Projekt na blogu ateliéru",
+        "en": "The project on the studio blog"
+      },
+      "url": "https://atelierkuzemensky.blogspot.com/2015/08/natalie-oweyssi-bytove-domy-na-zatlance.html"
+    }
+  ]
+}
