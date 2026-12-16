@@ -4,12 +4,12 @@ import sharp from 'sharp';
 import { PISMA, pismo, pismoCss, pismoSoubory, esc, odst } from './src/pismo.mjs';
 import { sdileni } from './src/sdileni.mjs';
 import { vrstvy } from './src/vrstvy.mjs';
-import { paletaCss, zPalety } from './src/palety.mjs';
+import { mista, pravidla, vymysli, vzorek } from './src/generator.mjs';
 
 const VEN = process.env.VEN || 'dist', SIRKY = [480, 1000, 1800], OBR = /\.(jpe?g|png|webp|avif|tiff?)$/i;
 const T = {
-  cs: { projekty: 'Projekty', omne: 'O mně', menu: 'Hlavní menu', vse: 'Všechny projekty', zobrazit: 'Prohlédnout', dalsi: 'Další projekt', s: 'Spolupráce', zavrit: 'Zavřít', predchozi: 'Předchozí', nasledujici: 'Další', jinak: 'English', kod: 'EN', domu: 'Domů', kontakt: 'Kontakt', preskocit: 'Přeskočit na obsah', nenalezeno: 'Tady nic není', zpet: 'Zpátky na začátek', obrazek: 'obrázek', rok: 'Rok', misto: 'Místo', role: 'Role', klient: 'Pro', zvetsit: 'Zvětšit', ilustrace: 'Ilustrace a obálka', edice: 'Edice', puvodni: 'Původní obálka', web: 'Web:', palety: 'Barvy webu' },
-  en: { projekty: 'Projects', omne: 'About', menu: 'Main menu', vse: 'All projects', zobrazit: 'View project', dalsi: 'Next project', s: 'With', zavrit: 'Close', predchozi: 'Previous', nasledujici: 'Next', jinak: 'Česky', kod: 'CZ', domu: 'Home', kontakt: 'Contact', preskocit: 'Skip to content', nenalezeno: 'Nothing here', zpet: 'Back to the start', obrazek: 'image', rok: 'Year', misto: 'Place', role: 'Role', klient: 'For', zvetsit: 'Enlarge', ilustrace: 'Illustration and cover', edice: 'Series', puvodni: 'Original cover', web: 'Website:', palety: 'Site colours' },
+  cs: { projekty: 'Projekty', omne: 'O mně', menu: 'Hlavní menu', vse: 'Všechny projekty', zobrazit: 'Prohlédnout', dalsi: 'Další projekt', s: 'Spolupráce', zavrit: 'Zavřít', predchozi: 'Předchozí', nasledujici: 'Další', jinak: 'English', kod: 'EN', domu: 'Domů', kontakt: 'Kontakt', preskocit: 'Přeskočit na obsah', nenalezeno: 'Tady nic není', zpet: 'Zpátky na začátek', obrazek: 'obrázek', rok: 'Rok', misto: 'Místo', role: 'Role', klient: 'Pro', zvetsit: 'Zvětšit', ilustrace: 'Ilustrace a obálka', edice: 'Edice', puvodni: 'Původní obálka', web: 'Web:', palety: 'Barvy webu', paleta: 'Paleta' },
+  en: { projekty: 'Projects', omne: 'About', menu: 'Main menu', vse: 'All projects', zobrazit: 'View project', dalsi: 'Next project', s: 'With', zavrit: 'Close', predchozi: 'Previous', nasledujici: 'Next', jinak: 'Česky', kod: 'CZ', domu: 'Home', kontakt: 'Contact', preskocit: 'Skip to content', nenalezeno: 'Nothing here', zpet: 'Back to the start', obrazek: 'image', rok: 'Year', misto: 'Place', role: 'Role', klient: 'For', zvetsit: 'Enlarge', ilustrace: 'Illustration and cover', edice: 'Series', puvodni: 'Original cover', web: 'Website:', palety: 'Site colours', paleta: 'Palette' },
 };
 const cti = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { throw new Error(`Chyba v souboru ${f}: ${e.message}`); } };
 const v = (x, j) => x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? (x[j] ?? x.cs ?? x.en ?? '') : x;   // text v daném jazyce
@@ -66,14 +66,17 @@ const citelna = h => kontrast(h, '#ded6d3') >= 3 ? '#ded6d3' : kontrast(h, '#1b1
 async function postav() {
   const t0 = Date.now(), web = cti('web.json'), adresa = (process.env.ADRESA || web.adresa || '').replace(/\/$/, '');
   fs.rmSync(VEN, { recursive: true, force: true }); fs.mkdirSync(VEN, { recursive: true }); fs.mkdirSync('.cache', { recursive: true });
-  const P = await nactiProjekty(), uvod = P.filter(p => p.uvod), KLIC = web.pismo ?? 'fraunces', PALETY = cti('src/palety.json'), PALETA = web.paleta ?? 'puvodni', F = pismo(KLIC), { titulek, logo, znak } = F, LOGO = logo(web.jmeno);
-  if (!PALETY[PALETA]) throw new Error(`web.json: paletu "${PALETA}" neznám. Na výběr je: ${Object.keys(PALETY).join(', ')}.`);
+  const P = await nactiProjekty(), uvod = P.filter(p => p.uvod), KLIC = web.pismo ?? 'fraunces', PALETY = cti('src/palety.json'), PALETA = web.paleta ?? Object.keys(PALETY)[0], F = pismo(KLIC), { titulek, logo, znak } = F, LOGO = logo(web.jmeno);
+  // barvy projektů a jejich postav; z nich se v prohlížeči vymýšlejí další palety podle šířky okna
+  const DATA = { papir: web.papir, inkoust: web.barva, projekty: [...P, { slug: 'o-mne', ...web.omne }].map(p => ({ slug: p.slug, barva: p.barva, pismo: p.pismo, uvod: !!p.uvod, kresba: p.postava ? [...new Set([...fs.readFileSync(`postavy/${p.postava}.svg`, 'utf8').matchAll(/fill="(#[0-9a-f]{6})"/g)].map(m => m[1]))] : [] })) };
+  const VYBRANA = PALETY[PALETA] ?? (/^g\d+$/.test(PALETA) ? vymysli(+PALETA.slice(1), DATA) : null);
+  if (!VYBRANA) throw new Error(`web.json: paletu "${PALETA}" neznám. Na výběr je: ${Object.keys(PALETY).join(', ')}, nebo vymyšlená g1, g2, g3…`);
   for (const k in postavy) delete postavy[k];
   for (const f of pismoSoubory(KLIC)) { fs.mkdirSync(`${VEN}/f`, { recursive: true }); fs.copyFileSync(`src/fonts/${f}`, `${VEN}/f/${f}`); }
-  const palety = paletaCss(PALETY, P, web);
-  const css = pismoCss(KLIC) + '\n' + palety.css + '\n' + ['zaklad', 'logo', 'postavy'].map(f => fs.readFileSync(`src/${f}.css`, 'utf8')).join('\n'), js = fs.readFileSync('src/web.js', 'utf8') + '\n' + fs.readFileSync('src/leith-mark.js', 'utf8');
+  const paletyCss = Object.entries({ ...PALETY, [PALETA]: VYBRANA }).map(([k, q]) => pravidla(k, q, DATA)).join('\n');
+  const css = pismoCss(KLIC) + '\n' + paletyCss + '\n' + ['zaklad', 'logo', 'postavy'].map(f => fs.readFileSync(`src/${f}.css`, 'utf8')).join('\n'), js = `(() => {\n${fs.readFileSync('src/generator.mjs', 'utf8').replace(/^export /gm, '')}\nwindow.PALETY = { D: ${JSON.stringify(DATA)}, vymysli, vzorek, pravidla };\n})();\n` + fs.readFileSync('src/web.js', 'utf8') + '\n' + fs.readFileSync('src/leith-mark.js', 'utf8');
   const ver = crypto.createHash('sha1').update(css + js).digest('hex').slice(0, 8); pis(`s-${ver}.css`, css); pis(`s-${ver}.js`, js);
-  for (const p of P) Object.assign(p, zPalety(PALETY[PALETA], p)); Object.assign(web, { papir: PALETY[PALETA].papir ?? web.papir, barva: PALETY[PALETA].inkoust ?? web.barva });   // zvolená paleta i pro náhledy
+  for (const p of P) Object.assign(p, mista(VYBRANA, p)); Object.assign(web, { papir: VYBRANA.papir ?? web.papir, barva: VYBRANA.inkoust ?? web.barva });   // zvolená paleta i pro náhledy
   const O = znak('O'), [ox, oy, oX, oY] = O.b, om = 50 / Math.max(oX - ox, oY - oy);
   pis('ikona.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${web.barva}"/><path fill="${web.papir}" transform="translate(${(32 - (ox + oX) / 2 * om).toFixed(2)} ${(32 - (oy + oY) / 2 * om).toFixed(2)}) scale(${om.toFixed(4)})" d="${O.d}"/></svg>`);
   // postavy z obálek zvlášť, stránka si je stahuje postupně
@@ -109,12 +112,12 @@ ${adresa ? `<link rel="canonical" href="${abs(tady)}"><link rel="alternate" href
 <link rel="preload" href="${rel(`f/${KLIC}-latin.woff2`)}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel(`s-${ver}.css`)}">
 <script src="${rel(`s-${ver}.js`)}" defer></script>
-<script>try{const p=sessionStorage.paleta;if(p)document.documentElement.dataset.paleta=p}catch{}</script>
+<script>try{const s=sessionStorage,p=s.paleta,d=document;if(p){d.documentElement.dataset.paleta=p;if(p[0]==='g'&&s.paletaCss){const e=d.createElement('style');e.id='paleta';e.textContent=s.paletaCss;d.head.append(e)}}}catch{}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":".snimek"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="${trida}">
 <a class="preskocit" href="#obsah">${t.preskocit}</a>
-<div class="palety" role="group" aria-label="${t.palety}">${Object.entries(palety.vzorky).map(([k, q]) => `<button type="button" data-k="${k}" aria-pressed="${k === PALETA}" title="${esc(v(q.nazev, j))}"><i aria-hidden="true">${q.barvy.map(x => `<b style="background:${x}"></b>`).join('')}</i><span>${esc(v(q.nazev, j))}</span></button>`).join('')}</div>
+<div class="palety" role="group" aria-label="${t.palety}" data-vychozi="${PALETA}" data-nazev="${t.paleta}">${Object.entries(PALETY).map(([k, q]) => `<button type="button" data-k="${k}" aria-pressed="${k === PALETA}" aria-label="${esc(v(q.nazev, j))}" title="${esc(v(q.nazev, j))}">${vzorek(q, DATA).map(x => `<b style="background:${x}"></b>`).join('')}</button>`).join('')}</div>
 <header class="hlavicka">
 <a class="logo" href="${rel(kam('domu'))}" aria-label="${esc(web.jmeno)}">${LOGO}</a>
 <nav aria-label="${t.menu}"><a href="${rel(kam('projekty'))}"${c === 'projekty' ? ' aria-current="page"' : ''}>${t.projekty}</a><a href="${rel(kam('omne'))}"${c === 'omne' ? ' aria-current="page"' : ''}>${t.omne}</a><a class="jazyk" href="${rel(kam(c, druhy))}" hreflang="${druhy}" lang="${druhy}" aria-label="${t.jinak}">${t.kod}</a></nav>

@@ -54,7 +54,7 @@ Mluv s Natalií česky a jednoduše. Po každé změně spusť `npm run build` a
 
 - Ploché siluety ve 2–3 barvách přímo na jednobarevném pozadí. Žádné stíny, přechody, zaoblené karty ani rámeček ve tvaru D (ten patří jen k obalům CD).
 - Písmo celého webu se mění jedním slovem ve `web.json`: `"pismo": "fraunces"`. Další možnosti: `gabarito`, `bricolage`, `dela`, `bigshoulders`. Srovnání: `npm run dev` a http://localhost:4321/pisma/. Titulek v HTML vždy přes `titulek(...)`, ten se stará o efekt otáčení písmen.
-- Palety: `src/palety.json`, zvolená se píše do `web.json`: `"paleta": "bez-ruzove"`. Mění jen barvy projektů, papír, písmo a patičku, ne obálky knih. Návštěvník si je může přepnout v liště úplně nahoře, `paleta` je ta výchozí. Nový projekt funguje ve všech paletách sám, dokud mu v nich nenastavíš jinou barvu.
+- Palety: hotové jsou v `src/palety.json`, výchozí se píše do `web.json`: `"paleta": "bez-ruzove"`. Mění jen barvy projektů, papír, písmo a patičku, ne obálky knih. V liště úplně nahoře je jich vždy tolik, kolik se vejde na šířku (bez posouvání): nejdřív hotové, za nimi vymyšlené podle čísla (`src/generator.mjs`). I vymyšlená může být výchozí: `"paleta": "g3"` je třetí za hotovými. Nový projekt funguje ve všech paletách sám.
 - Barvy z jejích obálek: `#252350 #017960 #31629c #b96d9b #005b60 #c58c81 #c184a5 #fed96e #988892 #899e99 #f08a24 #a05a29 #377a2f #b3182d`, světlá `#ded6d3`.
 
 ## Postavy a pohyb

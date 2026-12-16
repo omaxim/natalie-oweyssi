@@ -11,11 +11,11 @@ img{display:block;max-width:100%;height:auto}
 .preskocit{position:absolute;left:8px;top:-80px;z-index:9;background:var(--inkoust);color:var(--papir);padding:8px 16px}.preskocit:focus{top:8px}
 
 
-/* výběr barev úplně nahoře; název je vidět jen u zvolené palety */
-.palety{height:var(--lista);display:flex;align-items:center;gap:4px;padding:0 calc(var(--kraj) - 8px);overflow-x:auto;scrollbar-width:none;background:var(--inkoust);color:var(--papir);font-size:16px;line-height:1;white-space:nowrap}
-.palety button{flex:none;display:flex;align-items:center;gap:8px;height:30px;padding:0 8px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
-.palety i{display:flex;width:76px;height:16px;transition:transform .2s ease-out}.palety b{flex:1}.palety button:hover i{transform:scaleY(1.35)}
-.palety span{display:none}.palety [aria-pressed=true]{background:var(--papir);color:var(--inkoust)}.palety [aria-pressed=true] span{display:inline}.palety :focus-visible{outline-width:2px;outline-offset:-2px}
+/* výběr barev úplně nahoře: jedna řada přes celou šířku, co se nevejde, se neukáže (počet sloupců čte src/web.js) */
+.palety{height:var(--lista);display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));grid-template-rows:30px;grid-auto-rows:30px;align-content:start;gap:30px 4px;padding:6px calc(var(--kraj) - 8px);overflow:clip;background:var(--inkoust)}
+.palety button{display:flex;align-items:center;min-width:0;padding:7px 8px;border:0;background:none;cursor:pointer}
+.palety b{flex:1;height:16px;transition:transform .2s ease-out}.palety button:hover b{transform:scaleY(1.35)}
+.palety [aria-pressed=true]{background:var(--papir)}.palety :focus-visible{outline:2px solid var(--papir);outline-offset:-2px}.palety [aria-pressed=true]:focus-visible{outline-color:var(--inkoust)}
 ::view-transition-group(root){animation-duration:.22s}
 
 /* hlavička */

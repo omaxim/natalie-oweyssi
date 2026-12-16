@@ -1,17 +1,33 @@
 (() => {
-  const $$ = (s, e = document) => [...e.querySelectorAll(s)], klid = matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = s => document.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], klid = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // PALETY: výběr barev nahoře; drží se, dokud je karta otevřená (nasazení před vykreslením dělá <head>)
-  const html = document.documentElement, barvy = $$('.palety button');
-  const oznac = k => barvy.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-  if (barvy.length) {
-    const vychozi = barvy.find(b => b.getAttribute('aria-pressed') === 'true').dataset.k;
-    if (!barvy.some(b => b.dataset.k === html.dataset.paleta)) html.dataset.paleta = vychozi;
-    oznac(html.dataset.paleta); const lista = barvy[0].parentNode, b0 = barvy.find(b => b.dataset.k === html.dataset.paleta); if (b0.offsetLeft + b0.offsetWidth > lista.clientWidth) lista.scrollLeft = b0.offsetLeft - 20;
-    barvy.forEach(b => b.addEventListener('click', () => {
-      const zmen = () => { html.dataset.paleta = b.dataset.k; oznac(b.dataset.k); }; try { sessionStorage.paleta = b.dataset.k; } catch {}
+  // PALETY: nahoře je jich vždy právě tolik, kolik se vejde. Za hotovými (src/palety.json) pokračují vymyšlené (src/generator.mjs).
+  // Volba drží, dokud je karta otevřená; nasazení před vykreslením dělá <head>.
+  const html = document.documentElement, lista = $('.palety');
+  if (lista) {
+    const { D, vymysli, vzorek, pravidla } = PALETY, tlacitka = $$('button', lista), hotove = tlacitka.length;
+    const cislo = k => /^g[1-9]\d{0,5}$/.test(k) ? hotove - 1 + +k.slice(1) : tlacitka.findIndex((b, i) => i < hotove && b.dataset.k === k);
+    const tlacitko = i => tlacitka[i] ??= (() => {
+      const n = i - hotove + 1, b = document.createElement('button'); b.type = 'button'; b.dataset.k = 'g' + n; b.title = `${lista.dataset.nazev} ${i + 1}`; b.setAttribute('aria-label', b.title);
+      b.append(...vzorek(vymysli(n, D), D).map(x => { const e = document.createElement('b'); e.style.background = x; return e; })); return b;
+    })();
+    let vybrana = -1, kolik = 0;
+    const nasad = i => {
+      const k = tlacitko(i).dataset.k; let css = '';
+      if (i >= hotove) { const s = document.getElementById('paleta') ?? document.head.appendChild(Object.assign(document.createElement('style'), { id: 'paleta' })); css = pravidla(k, vymysli(i - hotove + 1, D), D); if (s.textContent !== css) s.textContent = css; }
+      html.dataset.paleta = k; vybrana = i; tlacitka.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); return css;
+    };
+    // zvolená je vidět vždy: když se okno zúží a nevešla by se, vezme si poslední místo
+    const rozmisti = () => {
+      const s = getComputedStyle(lista).gridTemplateColumns.split(' ').length, rada = Array.from({ length: s }, (_, i) => i); if (vybrana >= s) rada[s - 1] = vybrana;
+      const ted = rada.map(tlacitko); ted.forEach((b, i) => b.setAttribute('aria-pressed', rada[i] === vybrana)); if (kolik !== s || ted.some((b, i) => lista.children[i] !== b)) lista.replaceChildren(...ted); kolik = s;
+    };
+    const i0 = cislo(html.dataset.paleta); nasad(i0 < 0 ? cislo(lista.dataset.vychozi) : i0); rozmisti(); new ResizeObserver(rozmisti).observe(lista);
+    lista.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; const i = tlacitka.indexOf(b);
+      const zmen = () => { const css = nasad(i); try { sessionStorage.paleta = b.dataset.k; sessionStorage.paletaCss = css; } catch {} };
       document.startViewTransition && !klid.matches ? document.startViewTransition(zmen) : zmen();
-    }));
+    });
   }
 
   // LOGO: O je v klidu písmeno. Jednou za 7–11 s předvede kousek; nejčastěji se překulí na bok a je z něj oko.
